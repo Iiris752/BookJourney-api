@@ -1,8 +1,17 @@
+#restapi framework
 fastapi[standard]
+#ORM relational
 sqlalchemy
+#migraatiotyökalu
 alembic
+#pythonin postgres-ajuri
 psycopg2-binary
+#luetaan ympäristömuuttujia
 python-dotenv
+#hashataan
 passlib
+#
 argon2-cffi
+#
 pyjwt[crypto]
+coverage
