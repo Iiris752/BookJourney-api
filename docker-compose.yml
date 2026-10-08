@@ -5,8 +5,8 @@ services:
     image: postgres:18-alpine
     container_name: bookjourney_db_3004
     environment:
-      POSTGRES_USER: "${DB_PORT:-postgres}"
-      POSTGRES_PASSWORD: "${DB_PASSWORD:-salasana}"
+      POSTGRES_USER: "${POSTGRES_USER:-postgres}"
+      POSTGRES_PASSWORD: "${POSTGRES_PASSWORD:-salasana}"
       POSTGRES_DB: "${POSTGRES_DB:-bookjourney}"
     # Jos koneella on jo oma Postgres portissa 5432, aseta DB_PORT joksikin muuksi
     ports:
