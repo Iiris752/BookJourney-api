@@ -1,8 +1,8 @@
-"""add categories table
+"""luodaan users-taulu
 
-Revision ID: ce9ec238fd24
+Revision ID: eaa5d7d05db2
 Revises: 
-Create Date: 2026-10-08 08:37:58.422749
+Create Date: 2026-10-14 12:41:49.234443
 
 """
 from typing import Sequence, Union
@@ -12,7 +12,7 @@ import sqlalchemy as sa
 
 
 # revision identifiers, used by Alembic.
-revision: str = 'ce9ec238fd24'
+revision: str = 'eaa5d7d05db2'
 down_revision: Union[str, Sequence[str], None] = None
 branch_labels: Union[str, Sequence[str], None] = None
 depends_on: Union[str, Sequence[str], None] = None
@@ -25,7 +25,8 @@ def upgrade() -> None:
     sa.Column('id', sa.Integer(), nullable=False),
     sa.Column('username', sa.String(length=45), nullable=False),
     sa.Column('email', sa.String(length=45), nullable=False),
-    sa.Column('password', sa.String(length=45), nullable=False),
+    sa.Column('password_hash', sa.String(length=45), nullable=False),
+    sa.Column('created', sa.TIMESTAMP(), nullable=False),
     sa.PrimaryKeyConstraint('id'),
     sa.UniqueConstraint('email'),
     sa.UniqueConstraint('username')

@@ -1,13 +1,13 @@
 #restapi framework
-fastapi[standard]
+fastapi[standard]~=0.128.8
 #ORM relational
-sqlalchemy
+sqlalchemy~=2.0.48
 #migraatiotyökalu
-alembic
+alembic~=1.16.5
 #pythonin postgres-ajuri
 psycopg2-binary
 #luetaan ympäristömuuttujia
-python-dotenv
+python-dotenv~=1.2.1
 #hashataan
 passlib
 #
@@ -16,3 +16,4 @@ argon2-cffi
 pyjwt[crypto]
 coverage
 uvicorn
+pydantic~=2.13.5
