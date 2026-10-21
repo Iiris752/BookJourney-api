@@ -1,0 +1,31 @@
+from typing import Annotated
+from fastapi import APIRouter, Depends, status
+import dtos.users
+from factories.services import create_user_service
+from services.abc_users_service import ABCUserService
+
+router = APIRouter(
+    prefix="/api/users",
+    tags=["users"]
+)
+
+UserServ = Annotated[
+    ABCUserService,
+    Depends(create_user_service)
+]
+
+# create() --> uusi käyttäjä
+@router.post("/", status_code=status.HTTP_201_CREATED)
+def create(
+        req: dtos.users.CreateUserReq,
+        _service: UserServ
+) -> dtos.users.UserDto:
+    return _service.create(req)
+
+
+
+#todo: loput CRUD endpointit
+# get_all()
+# get_by_id()
+# update()
+# delete()
