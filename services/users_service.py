@@ -12,3 +12,15 @@ class UserService(ABCUserService):
 
     def create(self, req: CreateUserReq) -> models.User:
         pass
+
+    def get_all(self):
+        pass
+
+    def get_by_id(self, user_id: int):
+        pass
+
+    def update(self, user_id: int, req: CreateUserReq):
+        pass
+
+    def delete(self, user_id: int):
+        pass
