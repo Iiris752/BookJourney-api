@@ -223,4 +223,193 @@ class BookGenre(Base):
         primary_key=True)
 
 
+#päiväkirja
+class JournalEntry(Base):
+    __tablename__ = "journal_entries"
+
+    __table_args__ = (
+        CheckConstraint(
+            "rating IS NULL OR rating BETWEEN 1 AND 5",
+            name="ck_journal_entries_rating_range",
+        ),
+        CheckConstraint(
+            "quote_page IS NULL OR quote_page > 0",
+            name="ck_journal_entries_quote_page_positive",
+        ),
+    )
+
+    id: Mapped[int] = mapped_column(
+        Integer,
+        primary_key=True
+    )
+
+    title: Mapped[str] = mapped_column(
+        String(300),
+        nullable=False)
+
+    thoughts: Mapped[str] = mapped_column(
+        Text,
+        nullable=False)
+
+    favourite_quote: Mapped[Optional[str]] = mapped_column(
+        Text,
+        nullable=True)
+
+    quote_page: Mapped[Optional[int]] = mapped_column(
+        Integer,
+        nullable=True)
+
+    rating: Mapped[Optional[int]] = mapped_column(
+        Integer,
+        nullable=True)
+
+    entry_date: Mapped[date] = mapped_column(
+        Date,
+        nullable=False)
+
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True),
+        nullable=False,
+        server_default=func.now(),
+    )
+
+    updated_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True),
+        nullable=False,
+        server_default=func.now(),
+        onupdate=func.now(),
+    )
+
+    user_id: Mapped[int] = mapped_column(
+        ForeignKey('users.id', ondelete='CASCADE'),
+        nullable=False
+    )
+
+    book_id: Mapped[int] = mapped_column(
+        ForeignKey('books.id', ondelete='CASCADE'),
+        nullable=False
+    )
+
+#arvostelut
+#yksi arvostelu käyttäjää ja kirjaa kohden
+class Review(Base):
+    __tablename__ = "reviews"
+
+    __table_args__ = (
+        CheckConstraint(
+            "rating BETWEEN 1 AND 5",
+            name="ck_reviews_rating_range",
+        ),
+    )
+
+    user_id: Mapped[int] = mapped_column(
+        ForeignKey("users.id", ondelete="CASCADE",),
+        primary_key=True)
+
+    book_id: Mapped[int] = mapped_column(
+        ForeignKey("books.id", ondelete="CASCADE",),
+        primary_key=True,
+    )
+
+    review_text: Mapped[Optional[str]] = mapped_column(
+        Text,
+        nullable=True)
+
+    rating: Mapped[int] = mapped_column(
+        Integer,
+        nullable=False)
+
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True),
+        nullable=False,
+        server_default=func.now(),
+    )
+
+
+
+
+# muistiinpanot
+class Note(Base):
+    __tablename__ = "notes"
+
+    id: Mapped[int] = mapped_column(
+        Integer,
+        primary_key=True)
+
+    note_text: Mapped[str] = mapped_column(
+        Text,
+        nullable=False)
+
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True),
+        nullable=False,
+        server_default=func.now(),
+    )
+
+    updated_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True),
+        nullable=False,
+        server_default=func.now(),
+        onupdate=func.now(),
+    )
+
+    user_id: Mapped[int] = mapped_column(
+        ForeignKey("users.id", ondelete="CASCADE",),
+        nullable=False,
+    )
+
+    book_id: Mapped[int] = mapped_column(
+        ForeignKey("books.id", ondelete="CASCADE",),
+        nullable=False,
+    )
+
+# lukutavoitteet
+class ReadingGoal(Base):
+    __tablename__ = "reading_goal"
+
+    __table_args__ = (
+        CheckConstraint(
+            "target_value > 0",
+            name="ck_reading_goals_target_positive",
+        ),
+        CheckConstraint(
+            "current_value >= 0",
+            name="ck_reading_goals_current_nonnegative",
+        ),
+        CheckConstraint(
+            "year BETWEEN 1 AND 9999",
+            name="ck_reading_goals_year_range",
+        ),
+    )
+
+    id: Mapped[int] = mapped_column(
+        Integer,
+        primary_key=True)
+
+    title: Mapped[str] = mapped_column(
+        String(300),
+        nullable=False,
+    )
+
+    target_value: Mapped[int] = mapped_column(
+        Integer,
+        nullable=False)
+
+    current_value: Mapped[int] = mapped_column(
+        Integer,
+        nullable=False,
+        server_default="0",
+    )
+
+    year: Mapped[int] = mapped_column(
+        Integer,
+        nullable=False)
+
+    user_id: Mapped[int] = mapped_column(
+        ForeignKey("users.id", ondelete="CASCADE",),
+        nullable=False
+    )
+
+
+
 
