@@ -1,5 +1,4 @@
 from sqlalchemy.orm import Session
-
 import models
 from dtos.users import CreateUserReq
 from services.abc_users_service import ABCUserService
@@ -11,7 +10,14 @@ class UserService(ABCUserService):
         self.__repository = repository
 
     def create(self, req: CreateUserReq) -> models.User:
-        pass
+        user = models.User(
+            username=req.username,
+            email=req.email,
+            password_hash=req.password_hash)
+        self.__repository.add(user)
+        self.__repository.commit()
+        self.__repository.refresh(user)
+        return user
 
     def get_all(self):
         pass

@@ -5,9 +5,7 @@ from db import get_db
 from services.users_service import UserService
 
 
-class UserService:
-    def create_user_service(
-        _repository: Session = Depends(get_db)
-    ) -> UserService:
-        return UserService(_repository)
-
+def create_user_service(
+    _repository: Session = Depends(get_db)
+) -> UserService:
+    return UserService(_repository)

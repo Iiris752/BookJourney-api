@@ -1,5 +1,5 @@
 from __future__ import annotations
-
+from typing import Optional
 from pydantic import BaseModel, ConfigDict, EmailStr, Field
 
 #user response
@@ -13,9 +13,14 @@ class UserDto(BaseModel):
 class CreateUserReq(BaseModel):
     username: str = Field(min_length=3, max_length=50)
     email: EmailStr
-    password: str = Field(min_length=8)
+    password_hash: str = Field(min_length=8)
 
 #update user
 class UpdateUserRequest(BaseModel):
-    username: str | None = Field(default=None, min_length=3, max_length=50)
-    email: EmailStr | None = None
+    username: Optional[str] = Field(
+        default=None,
+        min_length=3,
+        max_length=50
+    )
+
+    email: Optional[EmailStr] = None
