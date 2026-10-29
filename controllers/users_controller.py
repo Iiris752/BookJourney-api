@@ -1,5 +1,7 @@
 from typing import Annotated
+
 from fastapi import APIRouter, Depends, status
+
 import dtos.users
 from factories.services import create_user_service
 from services.abc_users_service import ABCUserService
