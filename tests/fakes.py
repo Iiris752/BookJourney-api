@@ -1,4 +1,6 @@
-from typing import List, Optional
+from __future__ import annotations
+
+from typing import Optional
 
 import models
 from dtos.users import CreateUserReq
@@ -9,20 +11,11 @@ class FakeUserService(ABCUserService):
 
     def __init__(
         self,
-        users: Optional[List[models.User]] = None,
+        users: Optional[list[models.User]] = None,
         raises: Optional[Exception] = None,
     ):
         self._users = users or []
         self._raises = raises
 
     def create(self, req: CreateUserReq) -> models.User:
-
-        if self._raises:
-            raise self._raises
-
-        return models.User(
-            id=1,
-            username=req.username,
-            email=req.email,
-            password_hash=req.password
-        )
+        ...
