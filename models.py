@@ -1,14 +1,24 @@
 from __future__ import annotations
-from typing import Optional
-from sqlalchemy import DateTime, UniqueConstraint
 
-from sqlalchemy import Integer, Text, String, Date, TIMESTAMP, ForeignKey
+from datetime import date, datetime
+from typing import Optional
+
+from sqlalchemy import (
+    TIMESTAMP,
+    CheckConstraint,
+    Date,
+    DateTime,
+    ForeignKey,
+    Integer,
+    String,
+    Text,
+    UniqueConstraint,
+    func,
+)
 from sqlalchemy.orm import Mapped, mapped_column
-from sqlalchemy import func
-from sqlalchemy import CheckConstraint
-from datetime import datetime, date
 
 from db import Base
+
 
 #User-taulu
 class User(Base):
