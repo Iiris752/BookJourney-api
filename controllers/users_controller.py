@@ -1,3 +1,4 @@
+from symbol import return_stmt
 from typing import Annotated
 from fastapi import APIRouter, Depends, status
 import dtos.users
@@ -35,5 +36,12 @@ def get_by_id(
 ) -> dtos.users.UserDto:
     return _service.get_by_id(user_id)
 
-# update()
+@router.put("/{user_id}")
+def update(
+        user_id: int,
+        req: dtos.users.UpdateUserReq,
+        _service: UserServ
+) -> dtos.users.UserDto:
+    return _service.update(user_id, req)
+
 # delete()

@@ -17,3 +17,12 @@ class ABCUserService(abc.ABC):
     @abc.abstractmethod
     def get_by_id(self, user_id: int) -> models.User:
         raise NotImplementedError()
+
+    @abc.abstractmethod
+    def update(
+            self,
+            user_id: int,
+            req: CreateUserReq
+    ) -> models.User:
+        raise NotImplementedError()
+

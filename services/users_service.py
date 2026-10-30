@@ -1,4 +1,6 @@
 from sqlalchemy.orm import Session
+from sqlalchemy.sql.functions import user
+
 import models
 from dtos.users import CreateUserReq
 from services.abc_users_service import ABCUserService
@@ -35,3 +37,24 @@ class UserService(ABCUserService):
             .filter(models.User.id == user_id)
             .first()
         )
+
+    def update(
+            self,
+            user_id: int,
+            req: CreateUserReq
+    ) -> models.User:
+
+        user = (
+            self.__repository
+            .query(models.User)
+            .filter(models.User.id == user_id)
+            .first()
+        )
+
+        user.username = req.username
+        user.email = req.email
+
+        self.__repository.commit()
+        self.__repository.refresh(user)
+
+        return user
