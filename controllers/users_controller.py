@@ -22,7 +22,11 @@ def create(
 ) -> dtos.users.UserDto:
     return _service.create(req)
 
-
+@router.get("/")
+def get_all(
+        _service: UserServ
+) -> list[dtos.users.UserDto]:
+    return _service.get_all()
 
 #todo: loput CRUD endpointit
 # get_all()

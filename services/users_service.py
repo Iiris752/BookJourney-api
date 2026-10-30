@@ -13,20 +13,17 @@ class UserService(ABCUserService):
         user = models.User(
             username=req.username,
             email=req.email,
-            password_hash=req.password_hash)
+            password_hash=req.password)
+
         self.__repository.add(user)
         self.__repository.commit()
         self.__repository.refresh(user)
         return user
 
-    def get_all(self):
-        pass
+    def get_all(self) -> list[models.User]:
 
-    def get_by_id(self, user_id: int):
-        pass
-
-    def update(self, user_id: int, req: CreateUserReq):
-        pass
-
-    def delete(self, user_id: int):
-        pass
+        return (
+            self.__repository
+            .query(models.User)
+            .all()
+        )
