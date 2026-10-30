@@ -58,3 +58,15 @@ class UserService(ABCUserService):
         self.__repository.refresh(user)
 
         return user
+
+    def delete(self, user_id: int) -> None:
+
+        user = (
+            self.__repository
+            .query(models.User)
+            .filter(models.User.id == user_id)
+            .first()
+        )
+
+        self.__repository.delete(user)
+        self.__repository.commit()

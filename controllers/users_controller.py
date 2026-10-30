@@ -44,4 +44,12 @@ def update(
 ) -> dtos.users.UserDto:
     return _service.update(user_id, req)
 
-# delete()
+@router.delete(
+    "/{user_id}",
+    status_code=status.HTTP_204_NO_CONTENT
+)
+def delete(
+        user_id: int,
+        _service: UserServ
+):
+    _service.delete(user_id)

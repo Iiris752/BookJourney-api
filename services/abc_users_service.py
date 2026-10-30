@@ -26,3 +26,6 @@ class ABCUserService(abc.ABC):
     ) -> models.User:
         raise NotImplementedError()
 
+    @abc.abstractmethod
+    def delete(self, user_id: int) -> None:
+        raise NotImplementedError()
