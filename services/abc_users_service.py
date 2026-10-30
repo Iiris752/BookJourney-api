@@ -13,3 +13,7 @@ class ABCUserService(abc.ABC):
     @abc.abstractmethod
     def get_all(self) -> list[models.User]:
         raise NotImplementedError()
+
+    @abc.abstractmethod
+    def get_by_id(self, user_id: int) -> models.User:
+        raise NotImplementedError()

@@ -28,8 +28,13 @@ def get_all(
 ) -> list[dtos.users.UserDto]:
     return _service.get_all()
 
-#todo: loput CRUD endpointit
-# get_all()
-# get_by_id()
+@router.get("/{user_id}")
+def get_by_id(
+        user_id: int,
+        _service: UserServ
+) -> dtos.users.UserDto:
+    return _service.get_by_id(user_id)
+
+# todo: loput CRUD endpointit
 # update()
 # delete()

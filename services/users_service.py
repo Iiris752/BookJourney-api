@@ -27,3 +27,11 @@ class UserService(ABCUserService):
             .query(models.User)
             .all()
         )
+
+    def get_by_id(self, user_id: int) -> models.User:
+        return (
+            self.__repository
+            .query(models.User)
+            .filter(models.User.id == user_id)
+            .first()
+        )
