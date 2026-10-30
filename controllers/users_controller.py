@@ -35,6 +35,5 @@ def get_by_id(
 ) -> dtos.users.UserDto:
     return _service.get_by_id(user_id)
 
-# todo: loput CRUD endpointit
 # update()
 # delete()
