@@ -1,11 +1,31 @@
 import abc
 
 import models
-from dtos.users import CreateUserReq
+from dtos.users import CreateUserReq, UpdateUserReq
 
 
 class ABCUserService(abc.ABC):
 
     @abc.abstractmethod
     def create(self, req: CreateUserReq) -> models.User:
+        raise NotImplementedError()
+
+    @abc.abstractmethod
+    def get_all(self) -> list[models.User]:
+        raise NotImplementedError()
+
+    @abc.abstractmethod
+    def get_by_id(self, user_id: int) -> models.User:
+        raise NotImplementedError()
+
+    @abc.abstractmethod
+    def update(
+            self,
+            user_id: int,
+            req: UpdateUserReq
+    ) -> models.User:
+        raise NotImplementedError()
+
+    @abc.abstractmethod
+    def delete(self, user_id: int) -> None:
         raise NotImplementedError()

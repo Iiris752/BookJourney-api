@@ -24,10 +24,33 @@ def create(
 ) -> dtos.users.UserDto:
     return _service.create(req)
 
+@router.get("/")
+def get_all(
+        _service: UserServ
+) -> list[dtos.users.UserDto]:
+    return _service.get_all()
 
+@router.get("/{user_id}")
+def get_by_id(
+        user_id: int,
+        _service: UserServ
+) -> dtos.users.UserDto:
+    return _service.get_by_id(user_id)
 
-#todo: loput CRUD endpointit
-# get_all()
-# get_by_id()
-# update()
-# delete()
+@router.put("/{user_id}")
+def update(
+        user_id: int,
+        req: dtos.users.UpdateUserReq,
+        _service: UserServ
+) -> dtos.users.UserDto:
+    return _service.update(user_id, req)
+
+@router.delete(
+    "/{user_id}",
+    status_code=status.HTTP_204_NO_CONTENT
+)
+def delete(
+        user_id: int,
+        _service: UserServ
+):
+    _service.delete(user_id)
