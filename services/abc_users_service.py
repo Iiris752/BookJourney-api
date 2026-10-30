@@ -1,7 +1,7 @@
 import abc
 
 import models
-from dtos.users import CreateUserReq
+from dtos.users import CreateUserReq, UpdateUserReq
 
 
 class ABCUserService(abc.ABC):
@@ -22,7 +22,7 @@ class ABCUserService(abc.ABC):
     def update(
             self,
             user_id: int,
-            req: CreateUserReq
+            req: UpdateUserReq
     ) -> models.User:
         raise NotImplementedError()
 

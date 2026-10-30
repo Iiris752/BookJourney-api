@@ -1,8 +1,7 @@
 from sqlalchemy.orm import Session
-from sqlalchemy.sql.functions import user
 
 import models
-from dtos.users import CreateUserReq
+from dtos.users import CreateUserReq, UpdateUserReq
 from services.abc_users_service import ABCUserService
 
 
@@ -15,7 +14,7 @@ class UserService(ABCUserService):
         user = models.User(
             username=req.username,
             email=req.email,
-            password_hash=req.password)
+            password_hash=req.password)  # TODO: hashaa salasana
 
         self.__repository.add(user)
         self.__repository.commit()
@@ -31,17 +30,22 @@ class UserService(ABCUserService):
         )
 
     def get_by_id(self, user_id: int) -> models.User:
-        return (
+        user = (
             self.__repository
             .query(models.User)
             .filter(models.User.id == user_id)
             .first()
         )
 
+        if user is None:
+            raise ValueError("User not found")
+
+        return user
+
     def update(
             self,
             user_id: int,
-            req: CreateUserReq
+            req: UpdateUserReq
     ) -> models.User:
 
         user = (
@@ -50,6 +54,9 @@ class UserService(ABCUserService):
             .filter(models.User.id == user_id)
             .first()
         )
+
+        if user is None:
+            raise ValueError("User not found")
 
         user.username = req.username
         user.email = req.email
@@ -67,6 +74,9 @@ class UserService(ABCUserService):
             .filter(models.User.id == user_id)
             .first()
         )
+
+        if user is None:
+            raise ValueError("User not found")
 
         self.__repository.delete(user)
         self.__repository.commit()
