@@ -14,7 +14,6 @@ passlib
 argon2-cffi
 #
 pyjwt[crypto]
-coverage
 uvicorn
 pydantic~=2.13.5
 email-validator

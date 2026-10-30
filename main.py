@@ -1,4 +1,5 @@
 from fastapi import FastAPI
+
 from controllers.books_controller import router as books_router
 from controllers.users_controller import router as users_router
 
