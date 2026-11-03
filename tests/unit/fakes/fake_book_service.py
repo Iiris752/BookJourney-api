@@ -3,7 +3,7 @@ from __future__ import annotations
 from typing import Optional
 
 import models
-from dtos.books import CreateBookReq
+from dtos.books import CreateBookReq, UpdateBookReq
 from services.abc_books_service import ABCBookService
 
 
@@ -50,6 +50,28 @@ class FakeBookService(ABCBookService):
 
         for book in self._books:
             if book.id == book_id:
+                return book
+
+        raise ValueError("Book not found")
+
+    def update(
+        self,
+        book_id: int,
+        req: UpdateBookReq,
+    ) -> models.Book:
+
+        if self._raises:
+            raise self._raises
+
+        for book in self._books:
+            if book.id == book_id:
+                book.title = req.title
+                book.isbn = req.isbn
+                book.description = req.description
+                book.page_count = req.page_count
+                book.publication_year = req.publication_year
+                book.cover_url = req.cover_url
+
                 return book
 
         raise ValueError("Book not found")

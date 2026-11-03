@@ -88,3 +88,39 @@ class BooksControllerTests(unittest.TestCase):
             "The Hobbit",
             response.json()["title"]
         )
+
+    def test_update_returns_200(self):
+
+        books = [
+            models.Book(
+                id=1,
+                title="Vanha nimi",
+                isbn=None,
+                description=None,
+                page_count=None,
+                publication_year=None,
+                cover_url=None
+            )
+        ]
+
+        app.dependency_overrides[
+            create_book_service
+        ] = lambda: FakeBookService(books)
+
+        response = self.client.put(
+            "/api/books/1",
+            json={
+                "title": "Uusi nimi",
+                "isbn": "123456",
+                "description": "Päivitetty kuvaus",
+                "page_count": 100,
+                "publication_year": 2025,
+                "cover_url": "https://example.com/book.jpg"
+            }
+        )
+
+        self.assertEqual(200, response.status_code)
+        self.assertEqual(
+            "Uusi nimi",
+            response.json()["title"]
+        )
