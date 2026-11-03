@@ -7,4 +7,7 @@ exclude = [
 
 lint.ignore= [
     "UP045",
+    "UP007",
+    "UP035",
+    "B008"
 ]
