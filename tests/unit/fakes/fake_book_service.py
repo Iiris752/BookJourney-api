@@ -1,0 +1,37 @@
+from __future__ import annotations
+
+from typing import Optional
+
+import models
+from dtos.books import CreateBookReq
+from services.abc_books_service import ABCBookService
+
+
+class FakeBookService(ABCBookService):
+
+    def __init__(
+        self,
+        books: Optional[list[models.Book]] = None,
+        raises: Optional[Exception] = None,
+    ):
+        self._books = books or []
+        self._raises = raises
+
+    def create(self, req: CreateBookReq) -> models.Book:
+
+        if self._raises:
+            raise self._raises
+
+        book = models.Book(
+            id=1,
+            title=req.title,
+            isbn=req.isbn,
+            description=req.description,
+            page_count=req.page_count,
+            publication_year=req.publication_year,
+            cover_url=req.cover_url,
+        )
+
+        self._books.append(book)
+
+        return book
