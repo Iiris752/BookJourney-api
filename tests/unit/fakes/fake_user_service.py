@@ -51,10 +51,22 @@ class FakeUserService(ABCUserService):
 
         raise ValueError("User not found")
 
+    def update(
+        self,
+        user_id: int,
+        req: UpdateUserReq,
+    ) -> models.User:
 
+        if self._raises:
+            raise self._raises
 
-    def update(self, user_id: int, req: UpdateUserReq):
-        raise NotImplementedError()
+        for user in self._users:
+            if user.id == user_id:
+                user.username = req.username
+                user.email = req.email
+                return user
+
+        raise ValueError("User not found")
 
     def delete(self, user_id: int):
         raise NotImplementedError()

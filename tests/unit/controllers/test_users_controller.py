@@ -93,7 +93,35 @@ class UsersControllerTests(unittest.TestCase):
             "iiris",
             response.json()["username"]
         )
+#METODI Update
+    def test_update_returns_200(self):
 
+        users = [
+            models.User(
+                id=1,
+                username="vanha",
+                email="vanha@test.fi",
+                password_hash="hash",
+            )
+        ]
+
+        app.dependency_overrides[
+            create_user_service
+        ] = lambda: FakeUserService(users)
+
+        response = self.client.put(
+            "/api/users/1",
+            json={
+                "username": "uusi",
+                "email": "uusi@test.fi",
+            },
+        )
+
+        self.assertEqual(200, response.status_code)
+        self.assertEqual(
+            "uusi",
+            response.json()["username"]
+        )
 
 if __name__ == "__main__":
     unittest.main()
