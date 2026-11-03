@@ -124,3 +124,33 @@ class BooksControllerTests(unittest.TestCase):
             "Uusi nimi",
             response.json()["title"]
         )
+
+    def test_delete_returns_204(self):
+
+        books = [
+            models.Book(
+                id=1,
+                title="The Hobbit",
+                isbn=None,
+                description=None,
+                page_count=None,
+                publication_year=None,
+                cover_url=None
+            )
+        ]
+
+        app.dependency_overrides[
+            create_book_service
+        ] = lambda: FakeBookService(books)
+
+        response = self.client.delete(
+            "/api/books/1"
+        )
+
+        self.assertEqual(
+            204,
+            response.status_code
+        )
+
+if __name__ == "__main__":
+    unittest.main()

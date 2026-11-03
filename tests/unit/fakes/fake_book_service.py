@@ -75,3 +75,15 @@ class FakeBookService(ABCBookService):
                 return book
 
         raise ValueError("Book not found")
+
+    def delete(self, book_id: int) -> None:
+
+        if self._raises:
+            raise self._raises
+
+        for book in self._books:
+            if book.id == book_id:
+                self._books.remove(book)
+                return
+
+        raise ValueError("Book not found")
