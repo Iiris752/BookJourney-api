@@ -4,9 +4,16 @@ from fastapi import Depends
 from sqlalchemy.orm import Session
 
 from db import get_db
+from services.book_service import BookService
 from services.users_service import UserService
 
 OpenSASession = Annotated[Session, Depends(get_db)]
 
 def create_user_service(_repository: OpenSASession) -> UserService:
     return UserService(_repository)
+
+def create_book_service(
+    _repository: Session = Depends(get_db)
+) -> BookService:
+
+    return BookService(_repository)
