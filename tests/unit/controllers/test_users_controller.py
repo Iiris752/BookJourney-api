@@ -122,6 +122,27 @@ class UsersControllerTests(unittest.TestCase):
             "uusi",
             response.json()["username"]
         )
+#METODI DELETE
+    def test_delete_returns_204(self):
+
+        users = [
+            models.User(
+                id=1,
+                username="iiris",
+                email="iiris@test.fi",
+                password_hash="hash",
+            )
+        ]
+
+        app.dependency_overrides[
+            create_user_service
+        ] = lambda: FakeUserService(users)
+
+        response = self.client.delete(
+            "/api/users/1"
+        )
+
+        self.assertEqual(204, response.status_code)
 
 if __name__ == "__main__":
     unittest.main()

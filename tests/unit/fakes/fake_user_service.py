@@ -68,5 +68,14 @@ class FakeUserService(ABCUserService):
 
         raise ValueError("User not found")
 
-    def delete(self, user_id: int):
-        raise NotImplementedError()
+    def delete(self, user_id: int) -> None:
+
+        if self._raises:
+            raise self._raises
+
+        for user in self._users:
+            if user.id == user_id:
+                self._users.remove(user)
+                return
+
+        raise ValueError("User not found")
