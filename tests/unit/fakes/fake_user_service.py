@@ -33,11 +33,25 @@ class FakeUserService(ABCUserService):
 
         return user
 
-    def get_all(self):
-        raise NotImplementedError()
+    def get_all(self) -> list[models.User]:
 
-    def get_by_id(self, user_id: int):
-        raise NotImplementedError()
+        if self._raises:
+            raise self._raises
+
+        return self._users
+
+    def get_by_id(self, user_id: int) -> models.User:
+
+        if self._raises:
+            raise self._raises
+
+        for user in self._users:
+            if user.id == user_id:
+                return user
+
+        raise ValueError("User not found")
+
+
 
     def update(self, user_id: int, req: UpdateUserReq):
         raise NotImplementedError()
