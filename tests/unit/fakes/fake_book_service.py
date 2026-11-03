@@ -35,3 +35,21 @@ class FakeBookService(ABCBookService):
         self._books.append(book)
 
         return book
+
+    def get_all(self) -> list[models.Book]:
+
+        if self._raises:
+            raise self._raises
+
+        return self._books
+
+    def get_by_id(self, book_id: int) -> models.Book:
+
+        if self._raises:
+            raise self._raises
+
+        for book in self._books:
+            if book.id == book_id:
+                return book
+
+        raise ValueError("Book not found")
