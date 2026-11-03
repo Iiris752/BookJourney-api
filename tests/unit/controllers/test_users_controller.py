@@ -4,7 +4,7 @@ from fastapi.testclient import TestClient
 
 from factories.services import create_user_service
 from main import app
-from tests.fakes import FakeUserService
+from tests.unit.fakes.fake_user_service import FakeUserService
 
 
 class UsersControllerTests(unittest.TestCase):
