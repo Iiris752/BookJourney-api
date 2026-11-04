@@ -76,5 +76,37 @@ class ReadingGoalsControllerTests(
             len(response.json()),
         )
 
+    def test_get_by_id_returns_200(self):
+
+        goals = [
+            models.ReadingGoal(
+                id=1,
+                title="50 books",
+                target_value=50,
+                current_value=0,
+                year=2027,
+                user_id=1,
+            )
+        ]
+
+        app.dependency_overrides[
+            create_reading_goal_service
+        ] = lambda: FakeReadingGoalService(goals)
+
+        response = self.client.get(
+            "/api/reading-goals/1"
+        )
+
+        self.assertEqual(
+            200,
+            response.status_code,
+        )
+
+        self.assertEqual(
+            "50 books",
+            response.json()["title"],
+        )
+
+
 if __name__ == "__main__":
     unittest.main()
