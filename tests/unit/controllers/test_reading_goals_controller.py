@@ -9,6 +9,7 @@ from tests.unit.fakes.fake_reading_goal_service import (
     FakeReadingGoalService,
 )
 
+
 class ReadingGoalsControllerTests(
     unittest.TestCase,
 ):
