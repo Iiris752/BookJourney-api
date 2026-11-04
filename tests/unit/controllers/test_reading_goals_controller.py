@@ -2,14 +2,12 @@ import unittest
 
 from fastapi.testclient import TestClient
 
-from factories.services import (
-    create_reading_goal_service,
-)
+import models
+from factories.services import create_reading_goal_service
 from main import app
 from tests.unit.fakes.fake_reading_goal_service import (
     FakeReadingGoalService,
 )
-
 
 class ReadingGoalsControllerTests(
     unittest.TestCase,
@@ -47,6 +45,36 @@ class ReadingGoalsControllerTests(
             response.json()["title"],
         )
 
+    def test_get_all_returns_200(self):
+
+        goals = [
+            models.ReadingGoal(
+                id=1,
+                title="50 books",
+                target_value=50,
+                current_value=0,
+                year=2027,
+                user_id=1,
+            )
+        ]
+
+        app.dependency_overrides[
+            create_reading_goal_service
+        ] = lambda: FakeReadingGoalService(goals)
+
+        response = self.client.get(
+            "/api/reading-goals/"
+        )
+
+        self.assertEqual(
+            200,
+            response.status_code,
+        )
+
+        self.assertEqual(
+            1,
+            len(response.json()),
+        )
 
 if __name__ == "__main__":
     unittest.main()

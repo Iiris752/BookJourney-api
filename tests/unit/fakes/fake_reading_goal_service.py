@@ -48,25 +48,59 @@ class FakeReadingGoalService(
         return goal
 
     def get_all(
-        self,
+            self,
     ) -> list[models.ReadingGoal]:
-        raise NotImplementedError()
+
+        if self._raises:
+            raise self._raises
+
+        return self._goals
 
     def get_by_id(
-        self,
-        goal_id: int,
+            self,
+            goal_id: int,
     ) -> models.ReadingGoal:
-        raise NotImplementedError()
+
+        if self._raises:
+            raise self._raises
+
+        for goal in self._goals:
+            if goal.id == goal_id:
+                return goal
+
+        raise ValueError("Reading goal not found")
 
     def update(
-        self,
-        goal_id: int,
-        req: UpdateReadingGoalReq,
+            self,
+            goal_id: int,
+            req: UpdateReadingGoalReq,
     ) -> models.ReadingGoal:
-        raise NotImplementedError()
+
+        if self._raises:
+            raise self._raises
+
+        for goal in self._goals:
+            if goal.id == goal_id:
+                goal.title = req.title
+                goal.target_value = req.target_value
+                goal.current_value = req.current_value
+                goal.year = req.year
+
+                return goal
+
+        raise ValueError("Reading goal not found")
 
     def delete(
-        self,
-        goal_id: int,
+            self,
+            goal_id: int,
     ) -> None:
-        raise NotImplementedError()
+
+        if self._raises:
+            raise self._raises
+
+        for goal in self._goals:
+            if goal.id == goal_id:
+                self._goals.remove(goal)
+                return
+
+        raise ValueError("Reading goal not found")
