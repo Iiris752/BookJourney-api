@@ -107,6 +107,42 @@ class ReadingGoalsControllerTests(
             response.json()["title"],
         )
 
+    def test_update_returns_200(self):
+
+        goals = [
+            models.ReadingGoal(
+                id=1,
+                title="Vanha tavoite",
+                target_value=10,
+                current_value=0,
+                year=2027,
+                user_id=1,
+            )
+        ]
+
+        app.dependency_overrides[
+            create_reading_goal_service
+        ] = lambda: FakeReadingGoalService(goals)
+
+        response = self.client.put(
+            "/api/reading-goals/1",
+            json={
+                "title": "Uusi tavoite",
+                "target_value": 20,
+                "current_value": 5,
+                "year": 2027,
+            },
+        )
+
+        self.assertEqual(
+            200,
+            response.status_code,
+        )
+
+        self.assertEqual(
+            "Uusi tavoite",
+            response.json()["title"],
+        )
 
 if __name__ == "__main__":
     unittest.main()
