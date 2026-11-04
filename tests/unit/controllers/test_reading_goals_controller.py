@@ -144,5 +144,31 @@ class ReadingGoalsControllerTests(
             response.json()["title"],
         )
 
+    def test_delete_returns_204(self):
+
+        goals = [
+            models.ReadingGoal(
+                id=1,
+                title="50 books",
+                target_value=50,
+                current_value=0,
+                year=2027,
+                user_id=1,
+            )
+        ]
+
+        app.dependency_overrides[
+            create_reading_goal_service
+        ] = lambda: FakeReadingGoalService(goals)
+
+        response = self.client.delete(
+            "/api/reading-goals/1"
+        )
+
+        self.assertEqual(
+            204,
+            response.status_code,
+        )
+
 if __name__ == "__main__":
     unittest.main()
