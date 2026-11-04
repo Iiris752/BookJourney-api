@@ -1,7 +1,8 @@
 import abc
 
 import models
-from dtos.reading_goals import (CreateReadingGoalReq, UpdateReadingGoalReq)
+from dtos.reading_goals import CreateReadingGoalReq, UpdateReadingGoalReq
+
 
 class ABCReadingGoalService(abc.ABC):
 

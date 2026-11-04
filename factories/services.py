@@ -5,7 +5,7 @@ from sqlalchemy.orm import Session
 
 from db import get_db
 from services.book_service import BookService
-from services.readingGoal_service import ReadingGoalService
+from services.reading_goal_service import ReadingGoalService
 from services.users_service import UserService
 
 OpenSASession = Annotated[Session, Depends(get_db)]

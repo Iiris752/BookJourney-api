@@ -9,6 +9,7 @@ from services.abc_reading_goals_service import (
     ABCReadingGoalService,
 )
 
+
 class ReadingGoalService(
     ABCReadingGoalService
 ):
