@@ -3,12 +3,13 @@ from sqlalchemy import select
 import models
 from tests.integration.base import IntegrationTestCase
 
-#testattava endpoint:
+# Testattava endpoint
 URL = "/api/users/"
 
 
 class TestCreateUser(IntegrationTestCase):
-    #luetaan käyttäjät suoraan testitietokannasta:
+
+    # Luetaan käyttäjät suoraan testitietokannasta
     def get_saved_users(self) -> list[models.User]:
         return list(
             self.session.scalars(
@@ -17,12 +18,17 @@ class TestCreateUser(IntegrationTestCase):
         )
 
     def test_returns_201_and_created_user(self):
-        #tarkistetaan että onnistunut pyyntö palauttaa 201 created, luodun käyttäjän tiedot
+        """
+        Tarkistetaan että onnistunut pyyntö palauttaa:
+        - 201 Created
+        - luodun käyttäjän tiedot
+        """
+
         response = self.client.post(
             URL,
             json={
                 "username": "iiris",
-                "email": "iiris@example.com",
+                "email": "kiikkuli@example.com",
                 "password": "salasana123",
             },
         )
@@ -41,16 +47,20 @@ class TestCreateUser(IntegrationTestCase):
 
         self.assertEqual(
             body["email"],
-            "iiris@example.com",
+            "kiikkuli@example.com",
         )
-        #tarkistus että API palauttaa ID:n
+
+        # Tarkistetaan että API palauttaa id:n
         self.assertIsInstance(
             body["id"],
             int,
         )
 
     def test_saves_user_to_database(self):
-        #tarkistus että käyttäjän luominen tallentaa rivin oikeasti tietokantaan
+        """
+        Tarkistetaan että käyttäjä oikeasti tallentuu kantaan.
+        """
+
         response = self.client.post(
             URL,
             json={
@@ -61,12 +71,14 @@ class TestCreateUser(IntegrationTestCase):
         )
 
         saved = self.get_saved_users()
-        #kantaan tallentuu 1 käyttäjä
+
+        # Kantaan pitäisi tallentua yksi käyttäjä
         self.assertEqual(
             len(saved),
             1,
         )
-        # API:N palauttama id vastaa tietokantaan tallentunutta riviä
+
+        # API:n palauttaman id:n pitää vastata kannan riviä
         self.assertEqual(
             saved[0].id,
             response.json()["id"],
@@ -83,7 +95,10 @@ class TestCreateUser(IntegrationTestCase):
         )
 
     def test_two_users_get_different_ids(self):
-        # kahdelle eri käyttäjälle syntyy eri id-arvot
+        """
+        Kahdelle eri käyttäjälle syntyy eri id:t.
+        """
+
         first = self.client.post(
             URL,
             json={
@@ -113,11 +128,27 @@ class TestCreateUser(IntegrationTestCase):
         )
 
     def test_accepts_username_at_length_limits(self):
-        #dto:ssa sallitut raja-arvot testataan
-        for username in [
-            "abc",
-            "a" * 50,
-        ]:
+        """
+        DTO:n sallitut rajat:
+        min_length=3
+        max_length=50
+
+        Käytetään eri sähköposteja, jotta
+        UNIQUE(email)-rajoite ei aiheuta virhettä.
+        """
+
+        cases = [
+            (
+                "abc",
+                "abc@example.com",
+            ),
+            (
+                "a" * 50,
+                "long@example.com",
+            ),
+        ]
+
+        for username, email in cases:
 
             with self.subTest(username=username):
 
@@ -125,7 +156,7 @@ class TestCreateUser(IntegrationTestCase):
                     URL,
                     json={
                         "username": username,
-                        "email": "iiris@example.com",
+                        "email": email,
                         "password": "salasana123",
                     },
                 )
@@ -141,7 +172,11 @@ class TestCreateUser(IntegrationTestCase):
                 )
 
     def test_invalid_request_returns_422(self):
-        #virheelliset testataan, ei saa tallentua kantaan
+        """
+        Virheellinen syöte palauttaa 422 eikä
+        mitään saa tallentua tietokantaan.
+        """
+
         cases = {
             "missing-username": {
                 "email": "iiris@example.com",
@@ -195,7 +230,8 @@ class TestCreateUser(IntegrationTestCase):
                     response.status_code,
                     422,
                 )
-                #virheellinen pyyntö ei saa tallentaa mitään
+
+                # Virheellinen pyyntö ei saa tallentaa mitään
                 self.assertEqual(
                     self.get_saved_users(),
                     [],
