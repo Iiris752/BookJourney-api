@@ -72,12 +72,13 @@ class IntegrationTestCase(unittest.TestCase):
             get_db
         ] = get_test_db
 
-        cls.client = cls.enterClassContext(
-            TestClient(app)
-        )
+        cls.client = TestClient(app)
+
 
     @classmethod
     def tearDownClass(cls):
+
+        cls.client.close()
 
         app.dependency_overrides.pop(
             get_db,
