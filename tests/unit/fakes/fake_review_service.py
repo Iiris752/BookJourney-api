@@ -10,7 +10,7 @@ from dtos.reviews import (
 from services.abc_reviews_service import (
     ABCReviewService,
 )
-
+from datetime import datetime
 
 class FakeReviewService(
     ABCReviewService,
@@ -39,6 +39,7 @@ class FakeReviewService(
             book_id=req.book_id,
             review_text=req.review_text,
             rating=req.rating,
+            created_at=datetime.now(),
         )
 
         self._reviews.append(review)

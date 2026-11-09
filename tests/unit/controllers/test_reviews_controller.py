@@ -1,0 +1,47 @@
+import unittest
+
+from fastapi.testclient import TestClient
+
+from factories.services import create_review_service
+from main import app
+from tests.unit.fakes.fake_review_service import (
+    FakeReviewService,
+)
+
+
+class ReviewsControllerTests(
+    unittest.TestCase,
+):
+
+    def setUp(self):
+        self.client = TestClient(app)
+
+    def tearDown(self):
+        app.dependency_overrides.clear()
+
+    def test_create_returns_201(self):
+
+        app.dependency_overrides[
+            create_review_service
+        ] = lambda: FakeReviewService()
+
+        response = self.client.post(
+            "/api/reviews/",
+            json={
+                "user_id": 1,
+                "book_id": 1,
+                "review_text": "Great book",
+                "rating": 5,
+            },
+        )
+
+        self.assertEqual(
+            201,
+            response.status_code,
+        )
+
+        self.assertEqual(
+            5,
+            response.json()["rating"],
+        )
+
