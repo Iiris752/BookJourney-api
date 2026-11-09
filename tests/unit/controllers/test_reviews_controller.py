@@ -75,3 +75,33 @@ class ReviewsControllerTests(
             1,
             len(response.json()),
         )
+
+    def test_get_by_id_returns_200(self):
+
+        reviews = [
+            models.Review(
+                user_id=1,
+                book_id=1,
+                review_text="Great book",
+                rating=5,
+                created_at=datetime.now(),
+            )
+        ]
+
+        app.dependency_overrides[
+            create_review_service
+        ] = lambda: FakeReviewService(reviews)
+
+        response = self.client.get(
+            "/api/reviews/1/1"
+        )
+
+        self.assertEqual(
+            200,
+            response.status_code,
+        )
+
+        self.assertEqual(
+            5,
+            response.json()["rating"],
+        )
