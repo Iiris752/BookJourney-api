@@ -105,3 +105,42 @@ class ReviewsControllerTests(
             5,
             response.json()["rating"],
         )
+
+    def test_update_returns_200(self):
+
+        reviews = [
+            models.Review(
+                user_id=1,
+                book_id=1,
+                review_text="Old review",
+                rating=3,
+                created_at=datetime.now(),
+            )
+        ]
+
+        app.dependency_overrides[
+            create_review_service
+        ] = lambda: FakeReviewService(reviews)
+
+        response = self.client.put(
+            "/api/reviews/1/1",
+            json={
+                "review_text": "Updated review",
+                "rating": 5,
+            },
+        )
+
+        self.assertEqual(
+            200,
+            response.status_code,
+        )
+
+        self.assertEqual(
+            "Updated review",
+            response.json()["review_text"],
+        )
+
+        self.assertEqual(
+            5,
+            response.json()["rating"],
+        )
