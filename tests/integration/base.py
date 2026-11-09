@@ -28,7 +28,7 @@ class IntegrationTestCase(unittest.TestCase):
     def setUpClass(cls):
         load_dotenv(
             PROJECT_ROOT / ".env.test",
-            override=True,
+            override=False,
         )
 
         database_url = os.getenv(
