@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from datetime import datetime
 from typing import Optional
 
 import models
@@ -10,7 +11,7 @@ from dtos.reviews import (
 from services.abc_reviews_service import (
     ABCReviewService,
 )
-from datetime import datetime
+
 
 class FakeReviewService(
     ABCReviewService,
