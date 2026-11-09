@@ -9,7 +9,7 @@ URL = "/api/reading-goals/"
 
 class TestCreateReadingGoal(IntegrationTestCase):
 
-    # Luetaan tavoitteet suoraan tietokannasta
+    # Haetaan tavoitteet suoraan testitietokannasta
     def get_saved_goals(self) -> list[models.ReadingGoal]:
         return list(
             self.session.scalars(
@@ -17,12 +17,29 @@ class TestCreateReadingGoal(IntegrationTestCase):
             )
         )
 
+    # ReadingGoal tarvitsee olemassa olevan käyttäjän,
+    # koska user_id on vierasavain users-tauluun.
+    def create_user(self) -> int:
+
+        response = self.client.post(
+            "/api/users/",
+            json={
+                "username": "testuser",
+                "email": "test@example.com",
+                "password": "salasana123",
+            },
+        )
+
+        return response.json()["id"]
+
     def test_returns_201_and_created_goal(self):
         """
         Tarkistetaan että onnistunut pyyntö palauttaa:
-        - 201 Created
-        - luodun tavoitteen tiedot
+        201 Created
+        ja luodun tavoitteen tiedot
         """
+
+        user_id = self.create_user()
 
         response = self.client.post(
             URL,
@@ -30,7 +47,7 @@ class TestCreateReadingGoal(IntegrationTestCase):
                 "title": "Read 50 books",
                 "target_value": 50,
                 "year": 2026,
-                "user_id": 1,
+                "user_id": user_id,
             },
         )
 
@@ -58,9 +75,10 @@ class TestCreateReadingGoal(IntegrationTestCase):
 
         self.assertEqual(
             body["user_id"],
-            1,
+            user_id,
         )
 
+        # API palauttaa generoimansa id:n
         self.assertIsInstance(
             body["id"],
             int,
@@ -68,8 +86,11 @@ class TestCreateReadingGoal(IntegrationTestCase):
 
     def test_saves_goal_to_database(self):
         """
-        Tarkistetaan että tavoite tallentuu kantaan.
+        Tarkistetaan että tavoite tallentuu
+        tietokantaan.
         """
+
+        user_id = self.create_user()
 
         response = self.client.post(
             URL,
@@ -77,17 +98,19 @@ class TestCreateReadingGoal(IntegrationTestCase):
                 "title": "Read 50 books",
                 "target_value": 50,
                 "year": 2026,
-                "user_id": 1,
+                "user_id": user_id,
             },
         )
 
         saved = self.get_saved_goals()
 
+        # Kantaan tallentuu yksi tavoite
         self.assertEqual(
             len(saved),
             1,
         )
 
+        # Kannan id vastaa API:n palauttamaa id:tä
         self.assertEqual(
             saved[0].id,
             response.json()["id"],
@@ -103,10 +126,17 @@ class TestCreateReadingGoal(IntegrationTestCase):
             50,
         )
 
+        self.assertEqual(
+            saved[0].user_id,
+            user_id,
+        )
+
     def test_two_goals_get_different_ids(self):
         """
         Kahdelle tavoitteelle syntyy eri id:t.
         """
+
+        user_id = self.create_user()
 
         first = self.client.post(
             URL,
@@ -114,7 +144,7 @@ class TestCreateReadingGoal(IntegrationTestCase):
                 "title": "Read 50 books",
                 "target_value": 50,
                 "year": 2026,
-                "user_id": 1,
+                "user_id": user_id,
             },
         ).json()
 
@@ -124,7 +154,7 @@ class TestCreateReadingGoal(IntegrationTestCase):
                 "title": "Read 100 books",
                 "target_value": 100,
                 "year": 2026,
-                "user_id": 1,
+                "user_id": user_id,
             },
         ).json()
 
@@ -140,9 +170,14 @@ class TestCreateReadingGoal(IntegrationTestCase):
 
     def test_accepts_title_at_length_limits(self):
         """
+        DTO sallii:
         min_length=1
         max_length=300
+
+        Testataan sallitut raja-arvot.
         """
+
+        user_id = self.create_user()
 
         for title in [
             "A",
@@ -157,7 +192,7 @@ class TestCreateReadingGoal(IntegrationTestCase):
                         "title": title,
                         "target_value": 50,
                         "year": 2026,
-                        "user_id": 1,
+                        "user_id": user_id,
                     },
                 )
 
@@ -173,44 +208,58 @@ class TestCreateReadingGoal(IntegrationTestCase):
 
     def test_invalid_request_returns_422(self):
         """
-        Virheellinen syöte palauttaa 422 eikä
-        mitään saa tallentua tietokantaan.
+        Virheellisen syötteen pitää palauttaa 422.
+
+        Tietokantaan ei saa tallentua uutta tavoitetta.
         """
 
+        user_id = self.create_user()
+
         cases = {
+            # Pakollinen title puuttuu
             "missing-title": {
                 "target_value": 50,
                 "year": 2026,
-                "user_id": 1,
+                "user_id": user_id,
             },
+
+            # Tyhjä title ei ole sallittu
             "empty-title": {
                 "title": "",
                 "target_value": 50,
                 "year": 2026,
-                "user_id": 1,
+                "user_id": user_id,
             },
+
+            # max_length = 300
             "too-long-title": {
                 "title": "a" * 301,
                 "target_value": 50,
                 "year": 2026,
-                "user_id": 1,
+                "user_id": user_id,
             },
+
+            # Pakollinen target_value puuttuu
             "missing-target-value": {
                 "title": "Read books",
                 "year": 2026,
-                "user_id": 1,
+                "user_id": user_id,
             },
+
+            # gt=0
             "zero-target-value": {
                 "title": "Read books",
                 "target_value": 0,
                 "year": 2026,
-                "user_id": 1,
+                "user_id": user_id,
             },
+
+            # gt=0
             "negative-target-value": {
                 "title": "Read books",
                 "target_value": -1,
                 "year": 2026,
-                "user_id": 1,
+                "user_id": user_id,
             },
         }
 
@@ -228,6 +277,8 @@ class TestCreateReadingGoal(IntegrationTestCase):
                     422,
                 )
 
+                # Mikään virheellinen pyyntö ei saa
+                # tallentua tietokantaan.
                 self.assertEqual(
                     self.get_saved_goals(),
                     [],
