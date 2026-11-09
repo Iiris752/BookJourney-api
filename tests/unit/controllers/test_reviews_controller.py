@@ -144,3 +144,32 @@ class ReviewsControllerTests(
             5,
             response.json()["rating"],
         )
+
+    def test_delete_returns_204(self):
+
+        reviews = [
+            models.Review(
+                user_id=1,
+                book_id=1,
+                review_text="Great book",
+                rating=5,
+                created_at=datetime.now(),
+            )
+        ]
+
+        app.dependency_overrides[
+            create_review_service
+        ] = lambda: FakeReviewService(reviews)
+
+        response = self.client.delete(
+            "/api/reviews/1/1"
+        )
+
+        self.assertEqual(
+            204,
+            response.status_code,
+        )
+
+
+if __name__ == "__main__":
+    unittest.main()
