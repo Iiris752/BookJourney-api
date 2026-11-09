@@ -3,7 +3,7 @@ import abc
 import models
 from dtos.reviews import CreateReviewReq, UpdateReviewReq
 
-class ABCReviewsService(abc.ABC):
+class ABCReviewService(abc.ABC):
 
     @abc.abstractmethod
     def create(
