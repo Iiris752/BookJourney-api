@@ -6,6 +6,7 @@ from sqlalchemy.orm import Session
 from db import get_db
 from services.book_service import BookService
 from services.reading_goal_service import ReadingGoalService
+from services.reviews_service import ReviewService
 from services.users_service import UserService
 
 OpenSASession = Annotated[Session, Depends(get_db)]
@@ -23,3 +24,8 @@ def create_reading_goal_service(
     _repository: Session = Depends(get_db)
 ) -> ReadingGoalService:
     return ReadingGoalService(_repository)
+
+def create_review_service(
+    _repository: Session = Depends(get_db),
+) -> ReviewService:
+    return ReviewService(_repository)
