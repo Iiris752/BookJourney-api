@@ -1,0 +1,83 @@
+from typing import Annotated
+
+from fastapi import APIRouter, Depends, status
+
+import dtos.reviews
+from factories.services import create_review_service
+
+from services.abc_reviews_service import ABCReviewService
+
+router = APIRouter(
+    prefix="/api/reviews",
+    tags=["reviews"],
+)
+
+ReviewServ = Annotated[
+    ABCReviewService,
+    Depends(create_review_service),
+]
+
+
+@router.post(
+    "/",
+    status_code=status.HTTP_201_CREATED,
+)
+
+def create(
+    req: dtos.reviews.CreateReviewReq,
+    _service: ReviewServ,
+) -> dtos.reviews.ReviewDto:
+
+    return _service.create(req)
+
+
+@router.get("/")
+def get_all(
+    _service: ReviewServ,
+) -> list[dtos.reviews.ReviewDto]:
+
+    return _service.get_all()
+
+
+@router.get("/{user_id}/{book_id}")
+def get_by_id(
+    user_id: int,
+    book_id: int,
+    _service: ReviewServ,
+) -> dtos.reviews.ReviewDto:
+
+    return _service.get_by_id(
+        user_id,
+        book_id,
+    )
+
+
+@router.put("/{user_id}/{book_id}")
+def update(
+    user_id: int,
+    book_id: int,
+    req: dtos.reviews.UpdateReviewReq,
+    _service: ReviewServ,
+) -> dtos.reviews.ReviewDto:
+
+    return _service.update(
+        user_id,
+        book_id,
+        req,
+    )
+
+
+@router.delete(
+    "/{user_id}/{book_id}",
+    status_code=status.HTTP_204_NO_CONTENT,
+)
+def delete(
+    user_id: int,
+    book_id: int,
+    _service: ReviewServ,
+):
+
+    _service.delete(
+        user_id,
+        book_id,
+    )
