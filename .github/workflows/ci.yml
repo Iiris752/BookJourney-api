@@ -70,7 +70,7 @@ jobs:
         # Avataan kontin portti 5432 virtuaalikoneen porttiin 5432 (host:container)
         ports:
           # Muoto on sama kuin docker-compose.yml:ssä
-          - 5432:5432
+          - 5435:5432
         # Odotetaan, että tietokanta on valmis ennen kuin stepit alkavat
         options: >-
           --health-cmd "pg_isready -U postgres"
@@ -82,7 +82,7 @@ jobs:
     env:
       # db.py ja alembic/env.py lukevat tietokannan osoitteen tästä muuttujasta.
       # Tarvitaan myös yksikkötesteissä, koska db.py luo enginen jo importattaessa
-      DATABASE_URL: postgresql+psycopg2://postgres:postgres@localhost:5432/bookjourney_test
+      DATABASE_URL: postgresql+psycopg2://postgres:postgres@localhost:5435/bookjourney_test
       # Testejä varten keksitty avain; oikea avain kuuluu GitHubin Secretsiin
       TOKEN_KEY: cita-varten-tekaistu-avain
 

@@ -15,7 +15,8 @@ from dotenv import load_dotenv
 import models  # noqa: F401
 from db import Base
 
-load_dotenv()
+if not os.getenv("DATABASE_URL"):
+    load_dotenv()
 
 # Luetaan tietokannan osoite samasta paikasta kuin sovelluskin lukee sen.
 # Näin testit eivät voi vahingossa ajaa migraatioita väärään kantaan.
