@@ -2,8 +2,8 @@ from fastapi import FastAPI
 
 from controllers.books_controller import router as books_router
 from controllers.reading_goal_controller import router as reading_goal_router
-from controllers.users_controller import router as users_router
 from controllers.reviews_controller import router as reviews_router
+from controllers.users_controller import router as users_router
 
 app = FastAPI()
 
