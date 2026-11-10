@@ -10,6 +10,7 @@ from services.notes_service import NoteService
 from services.reading_goal_service import ReadingGoalService
 from services.reviews_service import ReviewService
 from services.users_service import UserService
+from services.user_books_service import UserBookService
 
 OpenSASession = Annotated[Session, Depends(get_db)]
 
@@ -40,3 +41,8 @@ def create_journal_entry_service(
     _repository: Session = Depends(get_db),
 ) -> JournalEntryService:
     return JournalEntryService(_repository)
+
+def create_user_book_service(
+    _repository: Session = Depends(get_db),
+) -> UserBookService:
+    return UserBookService(_repository)
