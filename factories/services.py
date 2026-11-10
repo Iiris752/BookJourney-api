@@ -5,6 +5,7 @@ from sqlalchemy.orm import Session
 
 from db import get_db
 from services.book_service import BookService
+from services.journal_entries_service import JournalEntryService
 from services.notes_service import NoteService
 from services.reading_goal_service import ReadingGoalService
 from services.reviews_service import ReviewService
@@ -18,7 +19,6 @@ def create_user_service(_repository: OpenSASession) -> UserService:
 def create_book_service(
     _repository: Session = Depends(get_db)
 ) -> BookService:
-
     return BookService(_repository)
 
 def create_reading_goal_service(
@@ -35,3 +35,8 @@ def create_note_service(
     _repository: Session = Depends(get_db),
 ) -> NoteService:
     return NoteService(_repository)
+
+def create_journal_entry_service(
+    _repository: Session = Depends(get_db),
+) -> JournalEntryService:
+    return JournalEntryService(_repository)
