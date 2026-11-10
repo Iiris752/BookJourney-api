@@ -7,7 +7,6 @@ from dtos.notes import (
 )
 from services.abc_notes_service import ABCNoteService
 
-
 class NoteService(ABCNoteService):
 
     def __init__(self, repository: Session):
