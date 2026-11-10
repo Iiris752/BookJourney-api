@@ -3,7 +3,6 @@ from sqlalchemy import select
 import models
 from tests.integration.base import IntegrationTestCase
 
-
 # Testattava endpoint
 URL = "/api/reviews/"
 
