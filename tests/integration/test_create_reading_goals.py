@@ -261,6 +261,12 @@ class TestCreateReadingGoal(IntegrationTestCase):
                 "year": 2026,
                 "user_id": user_id,
             },
+
+            "missing-user-id": {
+                "title": "Read books",
+                "target_value": 50,
+                "year": 2026,
+            },
         }
 
         for case, payload in cases.items():
