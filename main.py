@@ -1,6 +1,7 @@
 from fastapi import FastAPI
 
 from controllers.books_controller import router as books_router
+from controllers.notes_controller import router as notes_router
 from controllers.reading_goal_controller import router as reading_goal_router
 from controllers.reviews_controller import router as reviews_router
 from controllers.users_controller import router as users_router
@@ -11,3 +12,4 @@ app.include_router(books_router)
 app.include_router(users_router)
 app.include_router(reading_goal_router)
 app.include_router(reviews_router)
+app.include_router(notes_router)

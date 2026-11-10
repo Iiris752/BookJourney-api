@@ -5,6 +5,7 @@ from sqlalchemy.orm import Session
 
 from db import get_db
 from services.book_service import BookService
+from services.notes_service import NoteService
 from services.reading_goal_service import ReadingGoalService
 from services.reviews_service import ReviewService
 from services.users_service import UserService
@@ -29,3 +30,8 @@ def create_review_service(
     _repository: Session = Depends(get_db),
 ) -> ReviewService:
     return ReviewService(_repository)
+
+def create_note_service(
+    _repository: Session = Depends(get_db),
+) -> NoteService:
+    return NoteService(_repository)
