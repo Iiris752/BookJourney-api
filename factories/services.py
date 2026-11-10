@@ -9,8 +9,8 @@ from services.journal_entries_service import JournalEntryService
 from services.notes_service import NoteService
 from services.reading_goal_service import ReadingGoalService
 from services.reviews_service import ReviewService
-from services.users_service import UserService
 from services.user_books_service import UserBookService
+from services.users_service import UserService
 
 OpenSASession = Annotated[Session, Depends(get_db)]
 
