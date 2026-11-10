@@ -42,6 +42,7 @@ class FakeUserBookService(
             finished_at=req.finished_at,
             reading_status=req.reading_status,
             current_page=req.current_page,
+            added_at=datetime.now(),
             progress_updated_at=datetime.now(),
         )
 
@@ -102,6 +103,9 @@ class FakeUserBookService(
                 )
                 user_book.current_page = (
                     req.current_page
+                )
+                user_book.progress_updated_at = (
+                    datetime.now()
                 )
 
                 return user_book
