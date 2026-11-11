@@ -3,9 +3,7 @@ from typing import Annotated
 from fastapi import APIRouter, Depends, status
 
 import dtos.book_genres
-
 from factories.services import create_book_genre_service
-
 from services.abc_book_genres_service import ABCBookGenreService
 
 router = APIRouter(

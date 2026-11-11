@@ -2,9 +2,7 @@ from sqlalchemy.orm import Session
 
 import models
 from dtos.book_genres import CreateBookGenreReq
-
 from services.abc_book_genres_service import ABCBookGenreService
-
 
 
 class BookGenreService(ABCBookGenreService):
