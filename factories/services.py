@@ -4,6 +4,7 @@ from fastapi import Depends
 from sqlalchemy.orm import Session
 
 from db import get_db
+from services.authors_service import AuthorService
 from services.book_service import BookService
 from services.journal_entries_service import JournalEntryService
 from services.notes_service import NoteService
@@ -11,7 +12,6 @@ from services.reading_goal_service import ReadingGoalService
 from services.reviews_service import ReviewService
 from services.user_books_service import UserBookService
 from services.users_service import UserService
-from services.authors_service import AuthorService
 
 OpenSASession = Annotated[Session, Depends(get_db)]
 
