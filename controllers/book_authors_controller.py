@@ -3,9 +3,7 @@ from typing import Annotated
 from fastapi import APIRouter, Depends, status
 
 import dtos.book_authors
-
 from factories.services import create_book_author_service
-
 from services.abc_book_authors_service import ABCBookAuthorService
 
 router = APIRouter(
