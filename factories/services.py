@@ -4,6 +4,7 @@ from fastapi import Depends
 from sqlalchemy.orm import Session
 
 from db import get_db
+from services.authors_service import AuthorService
 from services.book_service import BookService
 from services.journal_entries_service import JournalEntryService
 from services.notes_service import NoteService
@@ -46,3 +47,8 @@ def create_user_book_service(
     _repository: Session = Depends(get_db),
 ) -> UserBookService:
     return UserBookService(_repository)
+
+def create_author_service(
+    _repository: Session = Depends(get_db),
+) -> AuthorService:
+    return AuthorService(_repository)

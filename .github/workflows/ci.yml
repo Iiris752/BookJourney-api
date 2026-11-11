@@ -20,7 +20,7 @@ jobs:
     # Jobin nimi, joka näkyy GitHubissa (ja branch protection -asetuksissa)
     name: Lint
     # Job ajetaan GitHubin tarjoamalla Ubuntu-koneella
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     # Stepit ajetaan järjestyksessä ylhäältä alas; name näkyy lokissa stepin otsikkona
     steps:
       # Haetaan repositorion koodi virtuaalikoneelle
