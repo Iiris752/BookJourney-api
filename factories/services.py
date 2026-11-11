@@ -13,6 +13,7 @@ from services.reading_goal_service import ReadingGoalService
 from services.reviews_service import ReviewService
 from services.user_books_service import UserBookService
 from services.users_service import UserService
+from services.book_authors_service import BookAuthorService
 
 OpenSASession = Annotated[Session, Depends(get_db)]
 
@@ -58,3 +59,8 @@ def create_genre_service(
     _repository: Session = Depends(get_db),
 ) -> GenreService:
     return GenreService(_repository)
+
+def create_book_author_service(
+    _repository: Session = Depends(get_db),
+) -> BookAuthorService:
+    return BookAuthorService(_repository)
