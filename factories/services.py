@@ -6,6 +6,7 @@ from sqlalchemy.orm import Session
 from db import get_db
 from services.authors_service import AuthorService
 from services.book_service import BookService
+from services.genres_service import GenreService
 from services.journal_entries_service import JournalEntryService
 from services.notes_service import NoteService
 from services.reading_goal_service import ReadingGoalService
@@ -52,3 +53,8 @@ def create_author_service(
     _repository: Session = Depends(get_db),
 ) -> AuthorService:
     return AuthorService(_repository)
+
+def create_genre_service(
+    _repository: Session = Depends(get_db),
+) -> GenreService:
+    return GenreService(_repository)
