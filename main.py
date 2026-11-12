@@ -12,7 +12,20 @@ from controllers.reviews_controller import router as reviews_router
 from controllers.user_books_controller import router as user_books_router
 from controllers.users_controller import router as users_router
 
+from fastapi.middleware.cors import CORSMiddleware
+
 app = FastAPI()
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=[
+        "http://localhost:8443",
+        "http://127.0.0.1:8443",
+    ],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 
 app.include_router(books_router)
 app.include_router(users_router)
