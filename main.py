@@ -13,9 +13,14 @@ from controllers.user_books_controller import router as user_books_router
 from controllers.users_controller import router as users_router
 
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi import Request
+from fastapi.responses import JSONResponse
+
+from custom_exceptions.business_rule_exception import BusinessRuleException
 
 app = FastAPI()
 
+#Cors ongelman ratkaisu frontendia varten
 app.add_middleware(
     CORSMiddleware,
     allow_origins=[
@@ -27,6 +32,7 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+#routerit
 app.include_router(books_router)
 app.include_router(users_router)
 app.include_router(reading_goal_router)
@@ -38,3 +44,17 @@ app.include_router(authors_router)
 app.include_router(genres_router)
 app.include_router(book_authors_router)
 app.include_router(book_genres_router)
+
+#business rule exceptionin handler
+@app.exception_handler(BusinessRuleException)
+async def handle_business_rule_exception(
+    request: Request,
+    exc: BusinessRuleException,
+):
+
+    return JSONResponse(
+        status_code=400,
+        content={
+            "message": str(exc)
+        },
+    )
