@@ -9,6 +9,9 @@ from services.abc_reviews_service import (
     ABCReviewService,
 )
 
+from custom_exceptions.business_rule_exception import (
+    BusinessRuleException,
+)
 
 class ReviewService(
     ABCReviewService,
@@ -24,6 +27,24 @@ class ReviewService(
         self,
         req: CreateReviewReq,
     ) -> models.Review:
+
+        user_book = (
+            self.__repository
+            .query(models.UserBook)
+            .filter(
+                models.UserBook.user_id == req.user_id,
+                models.UserBook.book_id == req.book_id,
+            )
+            .first()
+        )
+
+        if (
+            user_book is None
+            or user_book.reading_status != "completed"
+        ):
+            raise BusinessRuleException(
+                "Book must be completed before creating a review"
+            )
 
         review = models.Review(
             user_id=req.user_id,
