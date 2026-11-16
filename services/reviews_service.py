@@ -1,6 +1,9 @@
 from sqlalchemy.orm import Session
 
 import models
+from custom_exceptions.business_rule_exception import (
+    BusinessRuleException,
+)
 from dtos.reviews import (
     CreateReviewReq,
     UpdateReviewReq,
@@ -9,9 +12,6 @@ from services.abc_reviews_service import (
     ABCReviewService,
 )
 
-from custom_exceptions.business_rule_exception import (
-    BusinessRuleException,
-)
 
 class ReviewService(
     ABCReviewService,

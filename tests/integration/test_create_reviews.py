@@ -9,6 +9,27 @@ URL = "/api/reviews/"
 
 class TestCreateReview(IntegrationTestCase):
 
+    #metodi lisätty sitä varten, että kirjan lukustatus on valmis ja voidaan testata
+    #exception rule
+    def create_completed_user_book(
+            self,
+            user_id: int,
+            book_id: int,
+    ) -> None:
+        response = self.client.post(
+            "/api/user-books/",
+            json={
+                "user_id": user_id,
+                "book_id": book_id,
+                "reading_status": "completed",
+            },
+        )
+
+        self.assertEqual(
+            response.status_code,
+            201,
+        )
+
     # Arvostelujen haku testitietokannasta
     def get_saved_reviews(self) -> list[models.Review]:
         return list(
@@ -48,6 +69,11 @@ class TestCreateReview(IntegrationTestCase):
 
         user_id = self.create_user()
         book_id = self.create_book()
+
+        self.create_completed_user_book(
+            user_id,
+            book_id,
+        )
 
         response = self.client.post(
             URL,
@@ -96,6 +122,11 @@ class TestCreateReview(IntegrationTestCase):
         user_id = self.create_user()
         book_id = self.create_book()
 
+        self.create_completed_user_book(
+            user_id,
+            book_id,
+        )
+
         self.client.post(
             URL,
             json={
@@ -139,6 +170,11 @@ class TestCreateReview(IntegrationTestCase):
 
         user_id = self.create_user()
         book_id = self.create_book()
+
+        self.create_completed_user_book(
+            user_id,
+            book_id,
+        )
 
         response = self.client.post(
             URL,
@@ -225,3 +261,35 @@ class TestCreateReview(IntegrationTestCase):
                     self.get_saved_reviews(),
                     [],
                 )
+
+    # testaus jos kirja ei ole luettu valmiiksi, exception rulen takia
+    def test_returns_400_if_book_not_completed(
+            self,
+    ):
+        user_id = self.create_user()
+        book_id = self.create_book()
+
+        response = self.client.post(
+            URL,
+            json={
+                "user_id": user_id,
+                "book_id": book_id,
+                "review_text": "Excellent book",
+                "rating": 5,
+            },
+        )
+
+        self.assertEqual(
+            response.status_code,
+            400,
+        )
+
+        self.assertEqual(
+            response.json()["message"],
+            "Book must be completed before creating a review",
+        )
+
+        self.assertEqual(
+            self.get_saved_reviews(),
+            [],
+        )

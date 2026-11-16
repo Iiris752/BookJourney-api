@@ -1,4 +1,6 @@
-from fastapi import FastAPI
+from fastapi import FastAPI, Request
+from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import JSONResponse
 
 from controllers.authors_controller import router as authors_router
 from controllers.book_authors_controller import router as book_authors_router
@@ -11,11 +13,6 @@ from controllers.reading_goal_controller import router as reading_goal_router
 from controllers.reviews_controller import router as reviews_router
 from controllers.user_books_controller import router as user_books_router
 from controllers.users_controller import router as users_router
-
-from fastapi.middleware.cors import CORSMiddleware
-from fastapi import Request
-from fastapi.responses import JSONResponse
-
 from custom_exceptions.business_rule_exception import BusinessRuleException
 
 app = FastAPI()
