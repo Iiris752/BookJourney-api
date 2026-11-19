@@ -7,6 +7,7 @@ from db import get_db
 from services.authors_service import AuthorService
 from services.book_authors_service import BookAuthorService
 from services.book_genres_service import BookGenreService
+from services.book_import_service import BookImportService
 from services.book_search_service import BookSearchService
 from services.book_service import BookService
 from services.genres_service import GenreService
@@ -16,7 +17,6 @@ from services.reading_goal_service import ReadingGoalService
 from services.reviews_service import ReviewService
 from services.user_books_service import UserBookService
 from services.users_service import UserService
-from services.book_import_service import BookImportService
 
 OpenSASession = Annotated[Session, Depends(get_db)]
 
