@@ -1,6 +1,7 @@
 import abc
 
-from dtos.book_search import (BookSearchDto)
+from dtos.book_search import BookSearchDto
+
 
 class ABCBookSearchService(abc.ABC):
 

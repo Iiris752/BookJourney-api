@@ -3,6 +3,7 @@ import requests
 from dtos.book_search import BookSearchDto
 from services.abc_book_search_service import ABCBookSearchService
 
+
 class BookSearchService(ABCBookSearchService):
 
     def search(
