@@ -7,6 +7,7 @@ from db import get_db
 from services.authors_service import AuthorService
 from services.book_authors_service import BookAuthorService
 from services.book_genres_service import BookGenreService
+from services.book_search_service import BookSearchService
 from services.book_service import BookService
 from services.genres_service import GenreService
 from services.journal_entries_service import JournalEntryService
@@ -70,3 +71,7 @@ def create_book_genre_service(
     _repository: Session = Depends(get_db),
 ) -> BookGenreService:
     return BookGenreService(_repository)
+
+def create_book_search_service(
+) -> BookSearchService:
+    return BookSearchService()

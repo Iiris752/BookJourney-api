@@ -5,6 +5,7 @@ from fastapi.responses import JSONResponse
 from controllers.authors_controller import router as authors_router
 from controllers.book_authors_controller import router as book_authors_router
 from controllers.book_genres_controller import router as book_genres_router
+from controllers.book_search_controller import router as book_search_router
 from controllers.books_controller import router as books_router
 from controllers.genres_controller import router as genres_router
 from controllers.journal_entries_controller import router as journal_entries_router
@@ -41,6 +42,8 @@ app.include_router(authors_router)
 app.include_router(genres_router)
 app.include_router(book_authors_router)
 app.include_router(book_genres_router)
+app.include_router(book_search_router)
+
 
 #business rule exceptionin handler
 @app.exception_handler(BusinessRuleException)
