@@ -6,7 +6,7 @@ from pydantic import BaseModel
 
 
 class BookSearchDto(BaseModel):
-
+    open_library_key: str
     title: str
     author: Optional[str]
     publication_year: Optional[int]
