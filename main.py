@@ -14,6 +14,7 @@ from controllers.reviews_controller import router as reviews_router
 from controllers.user_books_controller import router as user_books_router
 from controllers.users_controller import router as users_router
 from custom_exceptions.business_rule_exception import BusinessRuleException
+from controllers.book_search_controller import router as book_search_router
 
 app = FastAPI()
 
@@ -41,6 +42,8 @@ app.include_router(authors_router)
 app.include_router(genres_router)
 app.include_router(book_authors_router)
 app.include_router(book_genres_router)
+app.include_router(book_search_router)
+
 
 #business rule exceptionin handler
 @app.exception_handler(BusinessRuleException)
