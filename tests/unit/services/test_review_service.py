@@ -9,6 +9,7 @@ from db import Base
 from dtos.reviews import CreateReviewReq
 from services.reviews_service import ReviewService
 
+
 #testiluokan luonti
 class ReviewServiceTests(unittest.TestCase):
     #testiympäristön valmistelu
