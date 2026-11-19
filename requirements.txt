@@ -17,3 +17,4 @@ pyjwt[crypto]
 uvicorn
 pydantic~=2.13.5
 email-validator
+requests~=2.32.5
