@@ -44,6 +44,7 @@ class BookSearchService(ABCBookSearchService):
             #lisätään kirja tuloslistaa
             results.append(
                 BookSearchDto(
+                    open_library_key=book.get("key"),
                     title=book.get(
                         "title",
                         "Unknown title",
