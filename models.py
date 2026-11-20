@@ -75,6 +75,12 @@ class Book(Base):
         String(300),
         nullable=False)
 
+    open_library_key: Mapped[Optional[str]] = mapped_column(
+        String(100),
+        nullable=True,
+        unique=True,
+    )
+
     isbn: Mapped[Optional[str]] = mapped_column(
         String(100),
         nullable=True,

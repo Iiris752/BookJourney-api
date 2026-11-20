@@ -44,14 +44,15 @@ class BookImportService(ABCBookImportService):
             self.__repository
             .query(models.Book)
             .filter(
-                models.Book.title == title
+                models.Book.open_library_key
+                == req.open_library_key
             )
             .first()
         )
 
         if existing is not None:
             raise BusinessRuleException(
-                "Book already exists"
+                "Book already imported"
             )
 
         book = models.Book(

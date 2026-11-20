@@ -49,6 +49,16 @@ class BookSearchService(ABCBookSearchService):
                         "title",
                         "Unknown title",
                     ),
+                    isbn=(
+                        book.get(
+                            "isbn",
+                            [None],
+                        )[0]
+                        if book.get(
+                            "isbn"
+                        )
+                        else None
+                    ),
                     author=(
                         book.get(
                             "author_name",
