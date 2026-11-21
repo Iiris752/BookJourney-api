@@ -37,9 +37,7 @@ class BookImportService(ABCBookImportService):
             raise BusinessRuleException(
                 "Could not import book"
             )
-        #estetään duplikaatit!
-        # korjaa niin että lisätään uusi sarake book-tauluun: open_library_key
-        #jolla voidaan suoraan estää duplikaatit
+        #estetään duplikaatit
         existing = (
             self.__repository
             .query(models.Book)
@@ -57,6 +55,7 @@ class BookImportService(ABCBookImportService):
 
         book = models.Book(
             title=title,
+            open_library_key=req.open_library_key,
         )
 
         self.__repository.add(book)
@@ -66,3 +65,22 @@ class BookImportService(ABCBookImportService):
         self.__repository.refresh(book)
 
         return book
+
+    def get_author_name(
+        self,
+        author_key: str,
+    ) -> str:
+
+        response = requests.get(
+            f"https://openlibrary.org{author_key}.json",
+            timeout=10,
+        )
+
+        response.raise_for_status()
+
+        data = response.json()
+
+        return data.get(
+            "name",
+            "Unknown author",
+        )
