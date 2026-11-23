@@ -22,7 +22,7 @@ class BookImportService(ABCBookImportService):
 
         response = requests.get(
             f"https://openlibrary.org{req.open_library_key}.json",
-            timeout=10,
+            timeout=30,
         )
 
         response.raise_for_status()
@@ -32,6 +32,29 @@ class BookImportService(ABCBookImportService):
         title = data.get(
             "title"
         )
+
+        #haetaan kuvaus
+        description = None
+
+        description_data = data.get("description")
+
+        if isinstance(description_data, str):
+            description = description_data
+
+        elif isinstance(description_data, dict):
+            description = description_data.get("value")
+
+        #haetaan kansikuva
+        cover_url = None
+
+        covers = data.get(
+            "covers",
+            [],
+        )
+
+        if covers:
+
+            cover_url = (f"https://covers.openlibrary.org/b/id/{covers[0]}-L.jpg")
 
         if title is None:
             raise BusinessRuleException(
@@ -55,6 +78,8 @@ class BookImportService(ABCBookImportService):
 
         book = models.Book(
             title=title,
+            description=description,
+            cover_url=cover_url,
             open_library_key=req.open_library_key,
         )
 
@@ -193,7 +218,7 @@ class BookImportService(ABCBookImportService):
 
         response = requests.get(
             f"https://openlibrary.org{author_key}.json",
-            timeout=10,
+            timeout=30,
         )
 
         response.raise_for_status()
