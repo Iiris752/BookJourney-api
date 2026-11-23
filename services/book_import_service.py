@@ -99,10 +99,6 @@ class BookImportService(ABCBookImportService):
                     "number_of_pages"
                 )
 
-            # etsitään ensimmäinen järkevä ISBN ja ensimmäinen löytyvä sivumäärä
-            if page_count is None:
-                page_count = edition.get("number_of_pages")
-
             if isbn is None:
 
                 isbn13 = edition.get(
