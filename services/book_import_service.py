@@ -132,6 +132,54 @@ class BookImportService(ABCBookImportService):
                     )
                 )
 
+        # GENRE import
+
+        subjects = data.get(
+            "subjects",
+            [],
+        )
+
+        for subject in subjects:
+
+            genre = (
+                self.__repository
+                .query(models.Genre)
+                .filter(
+                    models.Genre.name
+                    == subject
+                )
+                .first()
+            )
+
+            if genre is None:
+                genre = models.Genre(
+                    name = subject,
+                )
+                self.__repository.add(
+                    genre
+                )
+                self.__repository.flush()
+
+            existing_link = (
+                self.__repository
+                .query(models.BookGenre)
+                .filter(
+                    models.BookGenre.book_id
+                    == book.id,
+                    models.BookGenre.genre_id
+                    == genre.id,
+                )
+                .first()
+            )
+
+            if existing_link is None:
+                self.__repository.add(
+                    models.BookGenre(
+                        book_id=book.id,
+                        genre_id=genre.id,
+                    )
+                )
+
         self.__repository.commit()
 
         self.__repository.refresh(book)
