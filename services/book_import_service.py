@@ -33,7 +33,51 @@ class BookImportService(ABCBookImportService):
             "title"
         )
 
-        #haetaan kuvaus
+        # HAETAAN JULKAISUVUOSI
+
+        publication_year = None
+
+        first_publish_date = data.get("first_publish_date")
+
+        if first_publish_date:
+            try:
+                publication_year = int(
+                    str(first_publish_date)[:4]
+                )
+            except ValueError:
+                pass
+
+        # HAETAAN ISBN
+
+        isbn = None
+
+        editions_response = requests.get(
+            f"https://openlibrary.org{req.open_library_key}/editions.json",
+            timeout=30,
+        )
+
+        editions_response.raise_for_status()
+
+        editions_data = editions_response.json()
+
+        entries = editions_data.get(
+            "entries",
+            [],
+        )
+
+        if entries:
+            first_edition = entries[0]
+
+            isbn13 = first_edition.get(
+                "isbn13",
+                []
+            )
+
+            if isbn13:
+                isbn = isbn13[0]
+
+        # HAETAAN KUVAUS
+
         description = None
 
         description_data = data.get("description")
@@ -81,13 +125,15 @@ class BookImportService(ABCBookImportService):
             description=description,
             cover_url=cover_url,
             open_library_key=req.open_library_key,
+            isbn = isbn,
+            publication_year=publication_year,
         )
 
         self.__repository.add(book)
 
         self.__repository.flush()
 
-        #haetaan author lista
+        # HAETAAN KIRJAILIJA
         authors = data.get(
             "authors",
             [],
@@ -157,7 +203,7 @@ class BookImportService(ABCBookImportService):
                     )
                 )
 
-        # GENRE import
+        # HAETAAN GENRET/TAGIT
 
         subjects = data.get(
             "subjects",
