@@ -65,13 +65,36 @@ class BookImportService(ABCBookImportService):
             "entries",
             [],
         )
-        #etsitään ensimmäinen järkevä ISBN ja ensimmäinen löytyvä sivumäärä
+
         for edition in entries:
 
+            #jos julkaisuvuosi puuttuu,yritetään hakea se editionista
+
+            if publication_year is None:
+
+                publish_date = edition.get(
+                    "publish_date"
+                )
+
+                if publish_date:
+                    try:
+                        publication_year = int(
+                            str(publish_date)[-4:]
+                        )
+                    except ValueError:
+                        pass
+
+            if page_count is None:
+                page_count = edition.get(
+                    "number_of_pages"
+                )
+
+            # etsitään ensimmäinen järkevä ISBN ja ensimmäinen löytyvä sivumäärä
             if page_count is None:
                 page_count = edition.get("number_of_pages")
 
             if isbn is None:
+
                 isbn13 = edition.get(
                     "isbn_13",
                     [],
@@ -79,6 +102,15 @@ class BookImportService(ABCBookImportService):
 
                 if isbn13:
                     isbn = isbn13[0]
+
+                else:
+                    isbn10 = edition.get(
+                        "isbn_10",
+                        [],
+                    )
+
+                    if isbn10:
+                        isbn = isbn10[0]
 
             if page_count and isbn:
                 break
@@ -266,20 +298,24 @@ class BookImportService(ABCBookImportService):
         return book
 
     def get_author_name(
-        self,
-        author_key: str,
+            self,
+            author_key: str,
     ) -> str:
 
-        response = requests.get(
-            f"https://openlibrary.org{author_key}.json",
-            timeout=30,
-        )
+        try:
+            response = requests.get(
+                f"https://openlibrary.org{author_key}.json",
+                timeout=30,
+            )
 
-        response.raise_for_status()
+            response.raise_for_status()
 
-        data = response.json()
+            data = response.json()
 
-        return data.get(
-            "name",
-            "Unknown author",
-        )
+            return data.get(
+                "name",
+                "Unknown author",
+            )
+
+        except requests.RequestException:
+            return "Unknown author"
