@@ -47,9 +47,10 @@ class BookImportService(ABCBookImportService):
             except ValueError:
                 pass
 
-        # HAETAAN ISBN
+        # HAETAAN ISBN ja sivumäärä
 
         isbn = None
+        page_count = None
 
         editions_response = requests.get(
             f"https://openlibrary.org{req.open_library_key}/editions.json",
@@ -64,17 +65,23 @@ class BookImportService(ABCBookImportService):
             "entries",
             [],
         )
+        #etsitään ensimmäinen järkevä ISBN ja ensimmäinen löytyvä sivumäärä
+        for edition in entries:
 
-        if entries:
-            first_edition = entries[0]
+            if page_count is None:
+                page_count = edition.get("number_of_pages")
 
-            isbn13 = first_edition.get(
-                "isbn13",
-                []
-            )
+            if isbn is None:
+                isbn13 = edition.get(
+                    "isbn_13",
+                    [],
+                )
 
-            if isbn13:
-                isbn = isbn13[0]
+                if isbn13:
+                    isbn = isbn13[0]
+
+            if page_count and isbn:
+                break
 
         # HAETAAN KUVAUS
 
@@ -127,6 +134,7 @@ class BookImportService(ABCBookImportService):
             open_library_key=req.open_library_key,
             isbn = isbn,
             publication_year=publication_year,
+            page_count = page_count,
         )
 
         self.__repository.add(book)
