@@ -22,7 +22,7 @@ class BookImportService(ABCBookImportService):
 
         response = requests.get(
             f"https://openlibrary.org{req.open_library_key}.json",
-            timeout=10,
+            timeout=30,
         )
 
         response.raise_for_status()
@@ -32,6 +32,118 @@ class BookImportService(ABCBookImportService):
         title = data.get(
             "title"
         )
+
+        # HAETAAN JULKAISUVUOSI
+
+        publication_year = None
+
+        first_publish_date = data.get("first_publish_date")
+
+        if first_publish_date:
+            try:
+                publication_year = int(
+                    str(first_publish_date)[:4]
+                )
+            except ValueError:
+                pass
+
+        # HAETAAN ISBN ja sivumäärä
+
+        isbn = None
+        page_count = None
+
+        try:
+
+            editions_response = requests.get(
+                f"https://openlibrary.org{req.open_library_key}/editions.json",
+                timeout=30,
+            )
+
+            editions_response.raise_for_status()
+
+            editions_data = (
+                editions_response.json()
+            )
+
+        except requests.RequestException:
+
+            editions_data = {
+                "entries": []
+            }
+
+        entries = editions_data.get(
+            "entries",
+            [],
+        )
+
+        for edition in entries:
+
+            #jos julkaisuvuosi puuttuu,yritetään hakea se editionista
+
+            if publication_year is None:
+
+                publish_date = edition.get(
+                    "publish_date"
+                )
+
+                if publish_date:
+                    try:
+                        publication_year = int(
+                            str(publish_date)[-4:]
+                        )
+                    except ValueError:
+                        pass
+
+            if page_count is None:
+                page_count = edition.get(
+                    "number_of_pages"
+                )
+
+            if isbn is None:
+
+                isbn13 = edition.get(
+                    "isbn_13",
+                    [],
+                )
+
+                if isbn13:
+                    isbn = isbn13[0]
+
+                else:
+                    isbn10 = edition.get(
+                        "isbn_10",
+                        [],
+                    )
+
+                    if isbn10:
+                        isbn = isbn10[0]
+
+            if page_count and isbn:
+                break
+
+        # HAETAAN KUVAUS
+
+        description = None
+
+        description_data = data.get("description")
+
+        if isinstance(description_data, str):
+            description = description_data
+
+        elif isinstance(description_data, dict):
+            description = description_data.get("value")
+
+        #haetaan kansikuva
+        cover_url = None
+
+        covers = data.get(
+            "covers",
+            [],
+        )
+
+        if covers:
+
+            cover_url = (f"https://covers.openlibrary.org/b/id/{covers[0]}-L.jpg")
 
         if title is None:
             raise BusinessRuleException(
@@ -55,14 +167,19 @@ class BookImportService(ABCBookImportService):
 
         book = models.Book(
             title=title,
+            description=description,
+            cover_url=cover_url,
             open_library_key=req.open_library_key,
+            isbn = isbn,
+            publication_year=publication_year,
+            page_count = page_count,
         )
 
         self.__repository.add(book)
 
         self.__repository.flush()
 
-        #haetaan author lista
+        # HAETAAN KIRJAILIJA
         authors = data.get(
             "authors",
             [],
@@ -132,7 +249,7 @@ class BookImportService(ABCBookImportService):
                     )
                 )
 
-        # GENRE import
+        # HAETAAN GENRET/TAGIT
 
         subjects = data.get(
             "subjects",
@@ -187,20 +304,24 @@ class BookImportService(ABCBookImportService):
         return book
 
     def get_author_name(
-        self,
-        author_key: str,
+            self,
+            author_key: str,
     ) -> str:
 
-        response = requests.get(
-            f"https://openlibrary.org{author_key}.json",
-            timeout=10,
-        )
+        try:
+            response = requests.get(
+                f"https://openlibrary.org{author_key}.json",
+                timeout=30,
+            )
 
-        response.raise_for_status()
+            response.raise_for_status()
 
-        data = response.json()
+            data = response.json()
 
-        return data.get(
-            "name",
-            "Unknown author",
-        )
+            return data.get(
+                "name",
+                "Unknown author",
+            )
+
+        except requests.RequestException:
+            return "Unknown author"
