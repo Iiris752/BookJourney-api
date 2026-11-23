@@ -52,14 +52,24 @@ class BookImportService(ABCBookImportService):
         isbn = None
         page_count = None
 
-        editions_response = requests.get(
-            f"https://openlibrary.org{req.open_library_key}/editions.json",
-            timeout=30,
-        )
+        try:
 
-        editions_response.raise_for_status()
+            editions_response = requests.get(
+                f"https://openlibrary.org{req.open_library_key}/editions.json",
+                timeout=30,
+            )
 
-        editions_data = editions_response.json()
+            editions_response.raise_for_status()
+
+            editions_data = (
+                editions_response.json()
+            )
+
+        except requests.RequestException:
+
+            editions_data = {
+                "entries": []
+            }
 
         entries = editions_data.get(
             "entries",
