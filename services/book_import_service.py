@@ -249,7 +249,7 @@ class BookImportService(ABCBookImportService):
                     )
                 )
 
-        # HAETAAN GENRET/TAGIT
+        # HAETAAN TAGIT
 
         subjects = data.get(
             "subjects",
@@ -258,42 +258,44 @@ class BookImportService(ABCBookImportService):
 
         for subject in subjects:
 
-            genre = (
+            tag = (
                 self.__repository
-                .query(models.Genre)
+                .query(models.Tag)
                 .filter(
-                    models.Genre.name
+                    models.Tag.name
                     == subject
                 )
                 .first()
             )
 
-            if genre is None:
-                genre = models.Genre(
-                    name = subject,
+            if tag is None:
+                tag = models.Tag(
+                    name=subject,
                 )
+
                 self.__repository.add(
-                    genre
+                    tag
                 )
+
                 self.__repository.flush()
 
             existing_link = (
                 self.__repository
-                .query(models.BookGenre)
+                .query(models.BookTag)
                 .filter(
-                    models.BookGenre.book_id
+                    models.BookTag.book_id
                     == book.id,
-                    models.BookGenre.genre_id
-                    == genre.id,
+                    models.BookTag.tag_id
+                    == tag.id,
                 )
                 .first()
             )
 
             if existing_link is None:
                 self.__repository.add(
-                    models.BookGenre(
+                    models.BookTag(
                         book_id=book.id,
-                        genre_id=genre.id,
+                        tag_id=tag.id,
                     )
                 )
 
