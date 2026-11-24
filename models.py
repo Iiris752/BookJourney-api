@@ -128,7 +128,7 @@ class Author(Base):
         nullable=False)
 
 
-#genret
+# genret
 class Genre(Base):
     __tablename__ = "genres"
 
@@ -211,8 +211,8 @@ class UserBook(Base):
         nullable=True)
 
 
-#välitaulu kirjailija
-#kirjalla voi olla useita kirjailijoita
+# välitaulu kirjailija
+# kirjalla voi olla useita kirjailijoita
 class BookAuthor(Base):
     __tablename__ = "book_authors"
 
@@ -225,8 +225,8 @@ class BookAuthor(Base):
         primary_key=True)
 
 
-#välitaulu kirjan genre
-#kirjalla voi olla useita genrejä
+# välitaulu kirjan genre
+# kirjalla voi olla useita genrejä
 class BookGenre(Base):
     __tablename__ = "book_genres"
 
@@ -239,7 +239,7 @@ class BookGenre(Base):
         primary_key=True)
 
 
-#päiväkirja
+# päiväkirja
 class JournalEntry(Base):
     __tablename__ = "journal_entries"
 
@@ -306,8 +306,8 @@ class JournalEntry(Base):
         nullable=False
     )
 
-#arvostelut
-#yksi arvostelu käyttäjää ja kirjaa kohden
+# arvostelut
+# yksi arvostelu käyttäjää ja kirjaa kohden
 class Review(Base):
     __tablename__ = "reviews"
 
@@ -426,6 +426,38 @@ class ReadingGoal(Base):
         nullable=False
     )
 
+# tagit
+class Tag(Base):
+    __tablename__ = "tags"
 
+    id: Mapped[int] = mapped_column(
+        Integer,
+        primary_key=True,
+    )
 
+    name: Mapped[str] = mapped_column(
+        String(200),
+        nullable=False,
+        unique=True,
+    )
+
+# välitaulu: tagit+kirjat
+class BookTag(Base):
+    __tablename__ = "book_tags"
+
+    book_id: Mapped[int] = mapped_column(
+        ForeignKey(
+            "books.id",
+            ondelete="CASCADE",
+        ),
+        primary_key=True,
+    )
+
+    tag_id: Mapped[int] = mapped_column(
+        ForeignKey(
+            "tags.id",
+            ondelete="CASCADE",
+        ),
+        primary_key=True,
+    )
 
