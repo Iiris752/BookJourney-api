@@ -6,189 +6,189 @@ from custom_exceptions.business_rule_exception import BusinessRuleException
 from dtos.import_book import ImportBookReq
 from services.abc_book_import_service import ABCBookImportService
 
+# genren mäppäys lista
+GENRE_MAPPING = {
+
+    # Fantasy
+    "fantasy": "Fantasy",
+    "fantasy fiction": "Fantasy",
+    "epic fantasy": "Fantasy",
+    "high fantasy": "Fantasy",
+    "urban fantasy": "Fantasy",
+
+    # Science Fiction
+    "science fiction": "Science Fiction",
+    "space opera": "Science Fiction",
+    "cyberpunk": "Science Fiction",
+    "dystopian fiction": "Science Fiction",
+    "post-apocalyptic fiction": "Science Fiction",
+
+    # Historical Fiction
+    "historical fiction": "Historical Fiction",
+    "historical novels": "Historical Fiction",
+
+    # Mystery
+    "mystery": "Mystery",
+    "detective fiction": "Mystery",
+    "detective and mystery stories": "Mystery",
+
+    # Thriller
+    "thrillers": "Thriller",
+    "thriller": "Thriller",
+    "psychological thriller": "Thriller",
+    "crime thriller": "Thriller",
+
+    # Crime
+    "crime fiction": "Crime",
+    "crime novels": "Crime",
+
+    # Romance
+    "romance": "Romance",
+    "romance fiction": "Romance",
+    "love stories": "Romance",
+
+    # Adventure
+    "adventure": "Adventure",
+    "adventure stories": "Adventure",
+
+    # Young Adult
+    "young adult fiction": "Young Adult",
+    "young adult literature": "Young Adult",
+
+    # Children's Literature
+    "juvenile fiction": "Children's Literature",
+    "children's stories": "Children's Literature",
+    "children's literature": "Children's Literature",
+
+    # Classics
+    "classic literature": "Classics",
+    "classics": "Classics",
+
+    # Biography
+    "biography": "Biography",
+    "biographies": "Biography",
+
+    # Autobiography
+    "autobiography": "Autobiography",
+    "autobiographies": "Autobiography",
+
+    # Memoir
+    "memoir": "Memoir",
+    "memoirs": "Memoir",
+
+    # Nonfiction
+    "nonfiction": "Nonfiction",
+    "non-fiction": "Nonfiction",
+
+    # History
+    "history": "History",
+
+    # Philosophy
+    "philosophy": "Philosophy",
+
+    # Psychology
+    "psychology": "Psychology",
+
+    # Religion
+    "religion": "Religion",
+
+    # Theology
+    "theology": "Theology",
+    "systematic theology": "Theology",
+    "biblical theology": "Theology",
+    "dogmatics": "Theology",
+
+    # Christianity
+    "christianity": "Christianity",
+    "christian life": "Christianity",
+    "christian living": "Christianity",
+    "christian fiction": "Christianity",
+    "christian literature": "Christianity",
+    "christian books": "Christianity",
+
+    # Devotional
+    "devotional literature": "Devotional",
+    "devotions": "Devotional",
+    "daily devotional": "Devotional",
+
+    # Spirituality
+    "spirituality": "Spirituality",
+
+    # Bible Studies
+    "bible": "Bible Studies",
+    "bible study": "Bible Studies",
+    "biblical studies": "Bible Studies",
+    "new testament": "Bible Studies",
+    "old testament": "Bible Studies",
+
+    # Self Help
+    "self-help": "Self Help",
+    "self improvement": "Self Help",
+    "personal growth": "Self Help",
+
+    # Business
+    "business": "Business",
+    "management": "Business",
+    "leadership": "Business",
+    "entrepreneurship": "Business",
+
+    # Economics
+    "economics": "Economics",
+
+    # Politics
+    "politics": "Politics",
+    "political science": "Politics",
+
+    # Sociology
+    "sociology": "Sociology",
+
+    # Education
+    "education": "Education",
+
+    # Science
+    "science": "Science",
+
+    # Technology
+    "technology": "Technology",
+    "computer science": "Technology",
+    "programming": "Technology",
+
+    # Health
+    "health": "Health",
+    "medicine": "Health",
+
+    # Cooking
+    "cookbooks": "Cooking",
+    "cooking": "Cooking",
+
+    # Travel
+    "travel": "Travel",
+    "travel writing": "Travel",
+
+    # Poetry
+    "poetry": "Poetry",
+
+    # Drama
+    "drama": "Drama",
+    "plays": "Drama",
+
+    # Humor
+    "humor": "Humor",
+    "satire": "Humor",
+
+    # Essays
+    "essays": "Essays",
+
+    # Graphic Novels
+    "graphic novels": "Graphic Novel",
+    "comics": "Graphic Novel",
+
+    # Manga
+    "manga": "Manga",
+}
+
 
 class BookImportService(ABCBookImportService):
-
-    #genren mäppäys lista
-    GENRE_MAPPING = {
-
-        # Fantasy
-        "fantasy": "Fantasy",
-        "fantasy fiction": "Fantasy",
-        "epic fantasy": "Fantasy",
-        "high fantasy": "Fantasy",
-        "urban fantasy": "Fantasy",
-
-        # Science Fiction
-        "science fiction": "Science Fiction",
-        "space opera": "Science Fiction",
-        "cyberpunk": "Science Fiction",
-        "dystopian fiction": "Science Fiction",
-        "post-apocalyptic fiction": "Science Fiction",
-
-        # Historical Fiction
-        "historical fiction": "Historical Fiction",
-        "historical novels": "Historical Fiction",
-
-        # Mystery
-        "mystery": "Mystery",
-        "detective fiction": "Mystery",
-        "detective and mystery stories": "Mystery",
-
-        # Thriller
-        "thrillers": "Thriller",
-        "thriller": "Thriller",
-        "psychological thriller": "Thriller",
-        "crime thriller": "Thriller",
-
-        # Crime
-        "crime fiction": "Crime",
-        "crime novels": "Crime",
-
-        # Romance
-        "romance": "Romance",
-        "romance fiction": "Romance",
-        "love stories": "Romance",
-
-        # Adventure
-        "adventure": "Adventure",
-        "adventure stories": "Adventure",
-
-        # Young Adult
-        "young adult fiction": "Young Adult",
-        "young adult literature": "Young Adult",
-
-        # Children's Literature
-        "juvenile fiction": "Children's Literature",
-        "children's stories": "Children's Literature",
-        "children's literature": "Children's Literature",
-
-        # Classics
-        "classic literature": "Classics",
-        "classics": "Classics",
-
-        # Biography
-        "biography": "Biography",
-        "biographies": "Biography",
-
-        # Autobiography
-        "autobiography": "Autobiography",
-        "autobiographies": "Autobiography",
-
-        # Memoir
-        "memoir": "Memoir",
-        "memoirs": "Memoir",
-
-        # Nonfiction
-        "nonfiction": "Nonfiction",
-        "non-fiction": "Nonfiction",
-
-        # History
-        "history": "History",
-
-        # Philosophy
-        "philosophy": "Philosophy",
-
-        # Psychology
-        "psychology": "Psychology",
-
-        # Religion
-        "religion": "Religion",
-
-        # Theology
-        "theology": "Theology",
-        "systematic theology": "Theology",
-        "biblical theology": "Theology",
-        "dogmatics": "Theology",
-
-        # Christianity
-        "christianity": "Christianity",
-        "christian life": "Christianity",
-        "christian living": "Christianity",
-        "christian fiction": "Christianity",
-        "christian literature": "Christianity",
-        "christian books": "Christianity",
-
-        # Devotional
-        "devotional literature": "Devotional",
-        "devotions": "Devotional",
-        "daily devotional": "Devotional",
-
-        # Spirituality
-        "spirituality": "Spirituality",
-
-        # Bible Studies
-        "bible": "Bible Studies",
-        "bible study": "Bible Studies",
-        "biblical studies": "Bible Studies",
-        "new testament": "Bible Studies",
-        "old testament": "Bible Studies",
-
-        # Self Help
-        "self-help": "Self Help",
-        "self improvement": "Self Help",
-        "personal growth": "Self Help",
-
-        # Business
-        "business": "Business",
-        "management": "Business",
-        "leadership": "Business",
-        "entrepreneurship": "Business",
-
-        # Economics
-        "economics": "Economics",
-
-        # Politics
-        "politics": "Politics",
-        "political science": "Politics",
-
-        # Sociology
-        "sociology": "Sociology",
-
-        # Education
-        "education": "Education",
-
-        # Science
-        "science": "Science",
-
-        # Technology
-        "technology": "Technology",
-        "computer science": "Technology",
-        "programming": "Technology",
-
-        # Health
-        "health": "Health",
-        "medicine": "Health",
-
-        # Cooking
-        "cookbooks": "Cooking",
-        "cooking": "Cooking",
-
-        # Travel
-        "travel": "Travel",
-        "travel writing": "Travel",
-
-        # Poetry
-        "poetry": "Poetry",
-
-        # Drama
-        "drama": "Drama",
-        "plays": "Drama",
-
-        # Humor
-        "humor": "Humor",
-        "satire": "Humor",
-
-        # Essays
-        "essays": "Essays",
-
-        # Graphic Novels
-        "graphic novels": "Graphic Novel",
-        "comics": "Graphic Novel",
-
-        # Manga
-        "manga": "Manga",
-    }
 
     def __init__(
         self,
