@@ -138,7 +138,8 @@ class Genre(Base):
 
     name: Mapped[str] = mapped_column(
         String(100),
-        nullable=False)
+        nullable=False,
+        unique=True)
 
 # käyttäjän kirjat/kirjasto
 class UserBook(Base):
