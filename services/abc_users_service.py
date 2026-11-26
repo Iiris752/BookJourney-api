@@ -7,6 +7,10 @@ from dtos.users import CreateUserReq, UpdateUserReq
 class ABCUserService(abc.ABC):
 
     @abc.abstractmethod
+    def get_user_by_username(self, username: str) -> models.User:
+        raise NotImplementedError
+
+    @abc.abstractmethod
     def create(self, req: CreateUserReq) -> models.User:
         raise NotImplementedError()
 
