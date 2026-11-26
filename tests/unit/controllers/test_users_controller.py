@@ -3,10 +3,10 @@ import unittest
 from fastapi.testclient import TestClient
 
 import models
+from custom_exceptions.conflict_exception import ConflictException
 from factories.services import create_user_service
 from main import app
 from tests.unit.fakes.fake_user_service import FakeUserService
-from custom_exceptions.conflict_exception import ConflictException
 
 
 class UsersControllerTests(unittest.TestCase):

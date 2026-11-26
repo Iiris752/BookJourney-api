@@ -79,3 +79,27 @@ class FakeUserService(ABCUserService):
                 return
 
         raise ValueError("User not found")
+
+    def get_user_by_username(
+            self,
+            username: str,
+    ) -> models.User | None:
+
+        for user in self._users:
+
+            if user.username == username:
+                return user
+
+        return None
+
+    def get_user_by_email(
+            self,
+            email: str,
+    ) -> models.User | None:
+
+        for user in self._users:
+
+            if user.email == email:
+                return user
+
+        return None
