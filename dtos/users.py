@@ -9,6 +9,7 @@ class UserDto(BaseModel):
     id: int
     username: str
     email: str
+    role: str
 
 class CreateUserReq(BaseModel):
     username: str = Field(min_length=3, max_length=50)
