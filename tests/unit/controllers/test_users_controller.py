@@ -115,6 +115,7 @@ class UsersControllerTests(unittest.TestCase):
                 username="iiris",
                 email="iiris@test.fi",
                 password_hash="hash",
+                role = "user",
             )
         ]
 
@@ -135,6 +136,7 @@ class UsersControllerTests(unittest.TestCase):
                 username="iiris",
                 email="iiris@test.fi",
                 password_hash="hash",
+                role = "user",
             )
         ]
 
@@ -158,6 +160,7 @@ class UsersControllerTests(unittest.TestCase):
                 username="vanha",
                 email="vanha@test.fi",
                 password_hash="hash",
+                role = "user",
             )
         ]
 
@@ -187,6 +190,7 @@ class UsersControllerTests(unittest.TestCase):
                 username="iiris",
                 email="iiris@test.fi",
                 password_hash="hash",
+                role = "user",
             )
         ]
 
