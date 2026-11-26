@@ -1,10 +1,9 @@
 from typing import Annotated
 
-from fastapi import APIRouter, Depends, status, HTTPException
-
-from custom_exceptions.conflict_exception import ConflictException
+from fastapi import APIRouter, Depends, HTTPException, status
 
 import dtos.users
+from custom_exceptions.conflict_exception import ConflictException
 from factories.services import create_user_service
 from services.abc_users_service import ABCUserService
 

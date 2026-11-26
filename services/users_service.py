@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from argon2 import PasswordHasher
 from sqlalchemy.orm import Session
 
 import models
@@ -7,7 +8,6 @@ from custom_exceptions.conflict_exception import ConflictException
 from dtos.users import CreateUserReq, UpdateUserReq
 from services.abc_users_service import ABCUserService
 
-from argon2 import PasswordHasher
 
 class UserService(ABCUserService):
 
