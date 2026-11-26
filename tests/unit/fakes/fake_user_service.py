@@ -27,6 +27,7 @@ class FakeUserService(ABCUserService):
             username=req.username,
             email=req.email,
             password_hash="$argon2-test-hash",
+            role="user",
         )
 
         self._users.append(user)
