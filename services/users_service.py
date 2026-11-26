@@ -3,6 +3,7 @@ from __future__ import annotations
 from sqlalchemy.orm import Session
 
 import models
+from custom_exceptions.conflict_exception import ConflictException
 from dtos.users import CreateUserReq, UpdateUserReq
 from services.abc_users_service import ABCUserService
 
@@ -29,15 +30,39 @@ class UserService(ABCUserService):
             .first()
         )
 
-    def create(self, req: CreateUserReq) -> models.User:
+    def create(
+            self,
+            req: CreateUserReq,
+    ) -> models.User:
+
+        if (
+                self.get_user_by_username(
+                    req.username
+                )
+                is not None
+        ):
+            raise ConflictException(
+                "username is already taken"
+            )
+
+        hashed_password = (
+            self.ph.hash(
+                req.password
+            )
+        )
+
         user = models.User(
             username=req.username,
             email=req.email,
-            password_hash=req.password)
+            password_hash=hashed_password,
+        )
 
         self.__repository.add(user)
+
         self.__repository.commit()
+
         self.__repository.refresh(user)
+
         return user
 
     def get_all(self) -> list[models.User]:
