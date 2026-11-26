@@ -1,3 +1,5 @@
+from __future__ import annotations
+
 from sqlalchemy.orm import Session
 
 import models
@@ -11,6 +13,21 @@ class UserService(ABCUserService):
     def __init__(self, repository: Session):
         self.__repository = repository
         self.ph = PasswordHasher()
+
+    def get_user_by_username(
+            self,
+            username: str,
+    ) -> models.User | None:
+
+        return (
+            self.__repository
+            .query(models.User)
+            .filter(
+                models.User.username
+                == username
+            )
+            .first()
+        )
 
     def create(self, req: CreateUserReq) -> models.User:
         user = models.User(
