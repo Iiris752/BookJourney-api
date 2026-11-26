@@ -104,3 +104,24 @@ class FakeUserService(ABCUserService):
                 return user
 
         return None
+
+    def login(
+            self,
+            username: str,
+            password: str,
+    ) -> str:
+
+        if self._raises:
+            raise self._raises
+
+        return "fake-token"
+
+    def get_user_by_access_token(
+            self,
+            access_token: str,
+    ) -> models.User | None:
+
+        if self._users:
+            return self._users[0]
+
+        return None
