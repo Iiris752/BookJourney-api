@@ -4,17 +4,19 @@ import models
 from dtos.users import CreateUserReq, UpdateUserReq
 from services.abc_users_service import ABCUserService
 
+from argon2 import PasswordHasher
 
 class UserService(ABCUserService):
 
     def __init__(self, repository: Session):
         self.__repository = repository
+        self.ph = PasswordHasher()
 
     def create(self, req: CreateUserReq) -> models.User:
         user = models.User(
             username=req.username,
             email=req.email,
-            password_hash=req.password)  # TODO: hashaa salasana
+            password_hash=req.password)
 
         self.__repository.add(user)
         self.__repository.commit()
