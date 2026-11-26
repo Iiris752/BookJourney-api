@@ -124,3 +124,18 @@ class UserService(ABCUserService):
 
         self.__repository.delete(user)
         self.__repository.commit()
+
+    def get_user_by_email(
+            self,
+            email: str,
+    ) -> models.User | None:
+
+        return (
+            self.__repository
+            .query(models.User)
+            .filter(
+                models.User.email
+                == email
+            )
+            .first()
+        )
