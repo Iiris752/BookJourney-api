@@ -45,6 +45,16 @@ class UserService(ABCUserService):
                 "username is already taken"
             )
 
+        if (
+                self.get_user_by_email(
+                    req.email
+                )
+                is not None
+        ):
+            raise ConflictException(
+                "email is already registered"
+            )
+
         hashed_password = (
             self.ph.hash(
                 req.password
