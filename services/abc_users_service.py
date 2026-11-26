@@ -16,6 +16,13 @@ class ABCUserService(abc.ABC):
         raise NotImplementedError()
 
     @abc.abstractmethod
+    def get_user_by_email(
+            self,
+            email: str,
+    ) -> models.User | None:
+        raise NotImplementedError()
+
+    @abc.abstractmethod
     def create(self, req: CreateUserReq) -> models.User:
         raise NotImplementedError()
 
