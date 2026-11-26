@@ -1,3 +1,5 @@
+from __future__ import annotations
+
 import abc
 
 import models
@@ -5,6 +7,20 @@ from dtos.users import CreateUserReq, UpdateUserReq
 
 
 class ABCUserService(abc.ABC):
+
+    @abc.abstractmethod
+    def get_user_by_username(
+            self,
+            username: str,
+    ) -> models.User | None:
+        raise NotImplementedError()
+
+    @abc.abstractmethod
+    def get_user_by_email(
+            self,
+            email: str,
+    ) -> models.User | None:
+        raise NotImplementedError()
 
     @abc.abstractmethod
     def create(self, req: CreateUserReq) -> models.User:

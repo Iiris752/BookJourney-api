@@ -41,6 +41,12 @@ class User(Base):
         unique=True
     )
 
+    role: Mapped[int] = mapped_column(
+        String(50),
+        nullable=False,
+        server_default="user",
+    )
+
     password_hash: Mapped[str] = mapped_column(
         String(256),
         nullable=False

@@ -1,8 +1,9 @@
 from typing import Annotated
 
-from fastapi import APIRouter, Depends, status
+from fastapi import APIRouter, Depends, HTTPException, status
 
 import dtos.users
+from custom_exceptions.conflict_exception import ConflictException
 from factories.services import create_user_service
 from services.abc_users_service import ABCUserService
 
@@ -17,12 +18,25 @@ UserServ = Annotated[
 ]
 
 # create() --> uusi käyttäjä
-@router.post("/", status_code=status.HTTP_201_CREATED)
+@router.post(
+    "/",
+    status_code=status.HTTP_201_CREATED,
+)
 def create(
-        req: dtos.users.CreateUserReq,
-        _service: UserServ
+    req: dtos.users.CreateUserReq,
+    _service: UserServ,
 ) -> dtos.users.UserDto:
-    return _service.create(req)
+
+    try:
+
+        return _service.create(req)
+
+    except ConflictException as error:
+
+        raise HTTPException(
+            status_code=409,
+            detail=str(error),
+        )
 
 @router.get("/")
 def get_all(

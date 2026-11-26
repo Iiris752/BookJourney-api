@@ -26,7 +26,8 @@ class FakeUserService(ABCUserService):
             id=1,
             username=req.username,
             email=req.email,
-            password_hash=req.password,
+            password_hash="$argon2-test-hash",
+            role="user",
         )
 
         self._users.append(user)
@@ -79,3 +80,27 @@ class FakeUserService(ABCUserService):
                 return
 
         raise ValueError("User not found")
+
+    def get_user_by_username(
+            self,
+            username: str,
+    ) -> models.User | None:
+
+        for user in self._users:
+
+            if user.username == username:
+                return user
+
+        return None
+
+    def get_user_by_email(
+            self,
+            email: str,
+    ) -> models.User | None:
+
+        for user in self._users:
+
+            if user.email == email:
+                return user
+
+        return None
