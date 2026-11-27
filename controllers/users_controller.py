@@ -2,16 +2,14 @@ from typing import Annotated
 
 from fastapi import APIRouter, Depends, HTTPException, status
 
+import dtos.login
 import dtos.users
 import models
 from custom_exceptions.conflict_exception import ConflictException
+from custom_exceptions.unauthorized_exception import UnauthorizedException
+from dependencies import get_logged_in_user
 from factories.services import create_user_service
 from services.abc_users_service import ABCUserService
-
-import dtos.login
-from custom_exceptions.unauthorized_exception import UnauthorizedException
-
-from dependencies import get_logged_in_user
 
 router = APIRouter(
     prefix="/api/users",

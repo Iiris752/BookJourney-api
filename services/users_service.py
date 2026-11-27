@@ -1,19 +1,19 @@
 from __future__ import annotations
 
+import datetime
+import os
+import uuid
+
+import jwt
 from argon2 import PasswordHasher
+from dotenv import load_dotenv
 from sqlalchemy.orm import Session
 
 import models
 from custom_exceptions.conflict_exception import ConflictException
+from custom_exceptions.unauthorized_exception import UnauthorizedException
 from dtos.users import CreateUserReq, UpdateUserReq
 from services.abc_users_service import ABCUserService
-
-import datetime
-import os
-import uuid
-import jwt
-from dotenv import load_dotenv
-from custom_exceptions.unauthorized_exception import UnauthorizedException
 
 load_dotenv()
 
