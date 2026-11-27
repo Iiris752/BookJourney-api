@@ -3,6 +3,7 @@ from typing import Annotated
 from fastapi import APIRouter, Depends, HTTPException, status
 
 import dtos.users
+import models
 from custom_exceptions.conflict_exception import ConflictException
 from factories.services import create_user_service
 from services.abc_users_service import ABCUserService
@@ -10,7 +11,7 @@ from services.abc_users_service import ABCUserService
 import dtos.login
 from custom_exceptions.unauthorized_exception import UnauthorizedException
 
-
+from dependencies import get_logged_in_user
 
 router = APIRouter(
     prefix="/api/users",
@@ -20,6 +21,11 @@ router = APIRouter(
 UserServ = Annotated[
     ABCUserService,
     Depends(create_user_service)
+]
+
+LoggedInUser = Annotated[
+    models.User,
+    Depends(get_logged_in_user),
 ]
 
 #LOGIN:
@@ -98,3 +104,10 @@ def delete(
         _service: UserServ
 ):
     _service.delete(user_id)
+
+# endpoint käyttäjän tiedot tallentuu
+@router.get("/me")
+def me(
+    logged_in_user: LoggedInUser,
+):
+    return logged_in_user
