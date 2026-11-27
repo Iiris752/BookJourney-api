@@ -53,6 +53,15 @@ def login(
             detail=str(error),
         )
 
+# endpoint käyttäjän tiedot tallentuu
+#Tämän endpointin vastauksen pitää olla UserDto:n muotoinen --> salasana ei saa vuotaa
+@router.get("/me")
+def me(
+    logged_in_user: LoggedInUser,
+) -> dtos.users.UserDto:
+
+    return logged_in_user
+
 # create() --> uusi käyttäjä
 @router.post(
     "/",
@@ -105,9 +114,3 @@ def delete(
 ):
     _service.delete(user_id)
 
-# endpoint käyttäjän tiedot tallentuu
-@router.get("/me")
-def me(
-    logged_in_user: LoggedInUser,
-):
-    return logged_in_user
