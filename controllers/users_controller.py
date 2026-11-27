@@ -7,6 +7,11 @@ from custom_exceptions.conflict_exception import ConflictException
 from factories.services import create_user_service
 from services.abc_users_service import ABCUserService
 
+import dtos.login
+from custom_exceptions.unauthorized_exception import UnauthorizedException
+
+
+
 router = APIRouter(
     prefix="/api/users",
     tags=["users"]
@@ -16,6 +21,31 @@ UserServ = Annotated[
     ABCUserService,
     Depends(create_user_service)
 ]
+
+#LOGIN:
+@router.post("/login")
+def login(
+    request_data: dtos.login.LoginReq,
+    _service: UserServ,
+) -> dtos.login.LoginRes:
+
+    try:
+
+        token = _service.login(
+            request_data.username,
+            request_data.password,
+        )
+
+        return dtos.login.LoginRes(
+            token=token
+        )
+
+    except UnauthorizedException as error:
+
+        raise HTTPException(
+            status_code=401,
+            detail=str(error),
+        )
 
 # create() --> uusi käyttäjä
 @router.post(
