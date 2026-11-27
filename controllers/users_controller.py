@@ -2,8 +2,12 @@ from typing import Annotated
 
 from fastapi import APIRouter, Depends, HTTPException, status
 
+import dtos.login
 import dtos.users
+import models
 from custom_exceptions.conflict_exception import ConflictException
+from custom_exceptions.unauthorized_exception import UnauthorizedException
+from dependencies import get_logged_in_user
 from factories.services import create_user_service
 from services.abc_users_service import ABCUserService
 
@@ -16,6 +20,45 @@ UserServ = Annotated[
     ABCUserService,
     Depends(create_user_service)
 ]
+
+LoggedInUser = Annotated[
+    models.User,
+    Depends(get_logged_in_user),
+]
+
+#LOGIN:
+@router.post("/login")
+def login(
+    request_data: dtos.login.LoginReq,
+    _service: UserServ,
+) -> dtos.login.LoginRes:
+
+    try:
+
+        token = _service.login(
+            request_data.username,
+            request_data.password,
+        )
+
+        return dtos.login.LoginRes(
+            token=token
+        )
+
+    except UnauthorizedException as error:
+
+        raise HTTPException(
+            status_code=401,
+            detail=str(error),
+        )
+
+# endpoint käyttäjän tiedot tallentuu
+#Tämän endpointin vastauksen pitää olla UserDto:n muotoinen --> salasana ei saa vuotaa
+@router.get("/me")
+def me(
+    logged_in_user: LoggedInUser,
+) -> dtos.users.UserDto:
+
+    return logged_in_user
 
 # create() --> uusi käyttäjä
 @router.post(
@@ -68,3 +111,4 @@ def delete(
         _service: UserServ
 ):
     _service.delete(user_id)
+

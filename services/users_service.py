@@ -1,19 +1,105 @@
 from __future__ import annotations
 
+import datetime
+import os
+import uuid
+
+import jwt
 from argon2 import PasswordHasher
+from dotenv import load_dotenv
 from sqlalchemy.orm import Session
 
 import models
 from custom_exceptions.conflict_exception import ConflictException
+from custom_exceptions.unauthorized_exception import UnauthorizedException
 from dtos.users import CreateUserReq, UpdateUserReq
 from services.abc_users_service import ABCUserService
 
+load_dotenv()
 
 class UserService(ABCUserService):
 
     def __init__(self, repository: Session):
         self.__repository = repository
         self.ph = PasswordHasher()
+
+    #kirjautumismetodi
+    def login(
+            self,
+            username: str,
+            password: str,
+    ) -> str:
+
+        user = self.get_user_by_username(
+            username
+        )
+
+        if user is None:
+            raise UnauthorizedException(
+                "username or password incorrect"
+            )
+
+        if not self.ph.verify(
+                user.password_hash,
+                password,
+        ):
+            raise UnauthorizedException(
+                "username or password incorrect"
+            )
+
+        token_key = os.getenv(
+            "TOKEN_KEY"
+        )
+        # kun salasana todetaan oikeaksi, palvelin kerää tiedot käyttäjästä
+        payload = {
+            "sub": str(user.id),
+            "name": user.username,
+            "role": user.role,
+            "jti": str(uuid.uuid4()),
+            "exp": (
+                    datetime.datetime.now(
+                        datetime.UTC
+                    )
+                    + datetime.timedelta(days=7)
+            ),
+        }
+        #JWT kirjasto tekee access tokenin
+        return jwt.encode(
+            payload,
+            token_key,
+            algorithm="HS512",
+        )
+
+    # Tokenista käyttäjä:
+    def get_user_by_access_token(
+            self,
+            access_token: str,
+    ) -> models.User | None:
+
+        token_key = os.getenv(
+            "TOKEN_KEY"
+        )
+
+        try:
+
+            payload = jwt.decode(
+                access_token,
+                token_key,
+                algorithms=["HS512"],
+            )
+
+        except jwt.PyJWTError:
+            return None
+
+        return (
+            self.__repository
+            .query(models.User)
+            .filter(
+                models.User.id
+                == int(payload["sub"])
+            )
+            .first()
+        )
 
     def get_user_by_username(
             self,

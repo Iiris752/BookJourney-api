@@ -9,6 +9,21 @@ from dtos.users import CreateUserReq, UpdateUserReq
 class ABCUserService(abc.ABC):
 
     @abc.abstractmethod
+    def login(
+            self,
+            username: str,
+            password: str,
+    ) -> str:
+        raise NotImplementedError()
+
+    @abc.abstractmethod
+    def get_user_by_access_token(
+            self,
+            access_token: str,
+    ) -> models.User | None:
+        raise NotImplementedError()
+
+    @abc.abstractmethod
     def get_user_by_username(
             self,
             username: str,
