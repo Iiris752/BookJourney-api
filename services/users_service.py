@@ -58,7 +58,7 @@ class UserService(ABCUserService):
             "jti": str(uuid.uuid4()),
             "exp": (
                     datetime.datetime.now(
-                        datetime.UTC
+                        datetime.timezone.utc
                     )
                     + datetime.timedelta(days=7)
             ),
