@@ -10,6 +10,9 @@ from services.abc_user_books_service import (
     ABCUserBookService,
 )
 
+import models
+from dependencies import get_logged_in_user
+
 router = APIRouter(
     prefix="/api/user-books",
     tags=["user-books"],
@@ -20,6 +23,10 @@ UserBookServ = Annotated[
     Depends(create_user_book_service),
 ]
 
+LoggedInUser = Annotated[
+    models.User,
+    Depends(get_logged_in_user),
+]
 
 @router.post(
     "/",
@@ -27,11 +34,14 @@ UserBookServ = Annotated[
 )
 def create(
     req: dtos.user_books.CreateUserBookReq,
+    logged_in_user: LoggedInUser,
     _service: UserBookServ,
 ) -> dtos.user_books.UserBookDto:
 
-    return _service.create(req)
-
+    return _service.create(
+        logged_in_user.id,
+        req,
+    )
 
 @router.get("/")
 def get_all(
