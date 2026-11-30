@@ -45,10 +45,13 @@ def create(
 
 @router.get("/")
 def get_all(
+    logged_in_user: LoggedInUser,
     _service: UserBookServ,
 ) -> list[dtos.user_books.UserBookDto]:
 
-    return _service.get_all()
+    return _service.get_all(
+        logged_in_user.id,
+    )
 
 
 @router.get("/{user_id}/{book_id}")
