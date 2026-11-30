@@ -1,3 +1,5 @@
+from __future__ import annotations
+
 import os
 import unittest
 from pathlib import Path
@@ -11,6 +13,7 @@ from sqlalchemy.orm import sessionmaker
 from alembic import command
 from db import get_db
 from main import app
+import uuid
 
 # Projektin juurikansio
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
@@ -115,3 +118,60 @@ class IntegrationTestCase(unittest.TestCase):
 
     def tearDown(self):
         self.session.close()
+
+    def create_user_and_get_token(
+            self,
+            username: str | None = None,
+            email: str | None = None,
+            password: str = "salasana123",
+    ) -> tuple[int, str]:
+
+        unique = str(uuid.uuid4())[:8]
+
+        username = username or f"user_{unique}"
+        email = email or f"{unique}@example.com"
+
+        create_response = self.client.post(
+            "/api/users/",
+            json={
+                "username": username,
+                "email": email,
+                "password": password,
+            },
+        )
+
+        self.assertEqual(
+            create_response.status_code,
+            201,
+        )
+
+        user_id = create_response.json()["id"]
+
+        login_response = self.client.post(
+            "/api/users/login",
+            json={
+                "username": username,
+                "password": password,
+            },
+        )
+
+        self.assertEqual(
+            login_response.status_code,
+            200,
+        )
+
+        token = login_response.json()["token"]
+
+        return (
+            user_id,
+            token,
+        )
+
+    def auth_headers(
+        self,
+        token: str,
+    ) -> dict:
+
+        return {
+            "Authorization": f"Bearer {token}",
+        }
