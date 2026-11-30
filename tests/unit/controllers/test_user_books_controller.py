@@ -12,6 +12,20 @@ from tests.unit.fakes.fake_user_book_service import (
     FakeUserBookService,
 )
 
+from dependencies import (
+    get_logged_in_user,
+)
+
+
+# Helpermetodit:
+def fake_logged_in_user():
+    return models.User(
+        id=1,
+        username="iiris",
+        email="iiris@test.fi",
+        password_hash="hash",
+        role="user",
+    )
 
 class UserBooksControllerTests(
     unittest.TestCase,
@@ -23,16 +37,20 @@ class UserBooksControllerTests(
     def tearDown(self):
         app.dependency_overrides.clear()
 
+
     def test_create_returns_201(self):
 
         app.dependency_overrides[
             create_user_book_service
         ] = lambda: FakeUserBookService()
 
+        app.dependency_overrides[
+            get_logged_in_user
+        ] = fake_logged_in_user
+
         response = self.client.post(
             "/api/user-books/",
             json={
-                "user_id": 1,
                 "book_id": 1,
                 "reading_status": "reading",
                 "current_page": 100,
@@ -68,6 +86,10 @@ class UserBooksControllerTests(
             user_books
         )
 
+        app.dependency_overrides[
+            get_logged_in_user
+        ] = fake_logged_in_user
+
         response = self.client.get(
             "/api/user-books/"
         )
@@ -101,8 +123,12 @@ class UserBooksControllerTests(
             user_books
         )
 
+        app.dependency_overrides[
+            get_logged_in_user
+        ] = fake_logged_in_user
+
         response = self.client.get(
-            "/api/user-books/1/1"
+            "/api/user-books/1"
         )
 
         self.assertEqual(
@@ -134,8 +160,12 @@ class UserBooksControllerTests(
             user_books
         )
 
+        app.dependency_overrides[
+            get_logged_in_user
+        ] = fake_logged_in_user
+
         response = self.client.put(
-            "/api/user-books/1/1",
+            "/api/user-books/1",
             json={
                 "started_at": None,
                 "finished_at": None,
@@ -178,8 +208,12 @@ class UserBooksControllerTests(
             user_books
         )
 
+        app.dependency_overrides[
+            get_logged_in_user
+        ] = fake_logged_in_user
+
         response = self.client.delete(
-            "/api/user-books/1/1"
+            "/api/user-books/1"
         )
 
         self.assertEqual(
