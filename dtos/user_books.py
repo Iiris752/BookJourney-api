@@ -28,7 +28,6 @@ class UserBookDto(BaseModel):
 
 class CreateUserBookReq(BaseModel):
 
-    user_id: int
     book_id: int
 
     started_at: Optional[date] = None
