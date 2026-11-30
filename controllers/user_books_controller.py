@@ -3,15 +3,14 @@ from typing import Annotated
 from fastapi import APIRouter, Depends, status
 
 import dtos.user_books
+import models
+from dependencies import get_logged_in_user
 from factories.services import (
     create_user_book_service,
 )
 from services.abc_user_books_service import (
     ABCUserBookService,
 )
-
-import models
-from dependencies import get_logged_in_user
 
 router = APIRouter(
     prefix="/api/user-books",
