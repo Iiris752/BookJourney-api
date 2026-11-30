@@ -46,11 +46,15 @@ class UserBookService(
 
     def get_all(
         self,
+        user_id: int,
     ) -> list[models.UserBook]:
 
         return (
             self.__repository
             .query(models.UserBook)
+            .filter(
+                models.UserBook.user_id == user_id,
+            )
             .all()
         )
 
