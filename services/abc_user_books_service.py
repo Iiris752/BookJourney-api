@@ -12,6 +12,7 @@ class ABCUserBookService(abc.ABC):
     @abc.abstractmethod
     def create(
         self,
+        user_id: int,
         req: CreateUserBookReq,
     ) -> models.UserBook:
         raise NotImplementedError()
@@ -19,6 +20,7 @@ class ABCUserBookService(abc.ABC):
     @abc.abstractmethod
     def get_all(
         self,
+        user_id: int,
     ) -> list[models.UserBook]:
         raise NotImplementedError()
 
