@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import os
 import unittest
+import uuid
 from pathlib import Path
 
 from alembic.config import Config
@@ -13,7 +14,6 @@ from sqlalchemy.orm import sessionmaker
 from alembic import command
 from db import get_db
 from main import app
-import uuid
 
 # Projektin juurikansio
 PROJECT_ROOT = Path(__file__).resolve().parents[2]

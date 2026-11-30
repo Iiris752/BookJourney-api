@@ -4,16 +4,15 @@ from datetime import datetime
 from fastapi.testclient import TestClient
 
 import models
+from dependencies import (
+    get_logged_in_user,
+)
 from factories.services import (
     create_user_book_service,
 )
 from main import app
 from tests.unit.fakes.fake_user_book_service import (
     FakeUserBookService,
-)
-
-from dependencies import (
-    get_logged_in_user,
 )
 
 
