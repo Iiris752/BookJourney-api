@@ -67,16 +67,16 @@ def get_by_id(
     )
 
 
-@router.put("/{user_id}/{book_id}")
+@router.put("/{book_id}")
 def update(
-    user_id: int,
     book_id: int,
     req: dtos.user_books.UpdateUserBookReq,
+    logged_in_user: LoggedInUser,
     _service: UserBookServ,
 ) -> dtos.user_books.UserBookDto:
 
     return _service.update(
-        user_id,
+        logged_in_user.id,
         book_id,
         req,
     )
