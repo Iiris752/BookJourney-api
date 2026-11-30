@@ -29,6 +29,7 @@ class FakeUserBookService(
 
     def create(
         self,
+        user_id: int,
         req: CreateUserBookReq,
     ) -> models.UserBook:
 
