@@ -492,7 +492,7 @@ class BookImportService(ABCBookImportService):
             )
 
             genre_name = (
-                self.GENRE_MAPPING.get(normalized_subject)
+                GENRE_MAPPING.get(normalized_subject)
             )
 
             if genre_name is None:
