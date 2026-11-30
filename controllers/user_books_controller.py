@@ -54,15 +54,15 @@ def get_all(
     )
 
 
-@router.get("/{user_id}/{book_id}")
+@router.get("/{book_id}")
 def get_by_id(
-    user_id: int,
     book_id: int,
+    logged_in_user: LoggedInUser,
     _service: UserBookServ,
 ) -> dtos.user_books.UserBookDto:
 
     return _service.get_by_id(
-        user_id,
+        logged_in_user.id,
         book_id,
     )
 
