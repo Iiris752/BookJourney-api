@@ -191,7 +191,7 @@ class TestCreateReview(IntegrationTestCase):
     def test_invalid_request_returns_422(self):
         # Virheellisen syötteen pitää palauttaa 422. Tietokantaan ei saa tallentua uutta arvostelua
 
-        user_id, token = (
+        user_id, _ = (
             self.create_user_and_get_token()
         )
 
@@ -263,7 +263,7 @@ class TestCreateReview(IntegrationTestCase):
     def test_returns_400_if_book_not_completed(
             self,
     ):
-        user_id, token = (
+        user_id, _ = (
             self.create_user_and_get_token()
         )
 
