@@ -13,16 +13,16 @@ class TestCreateReview(IntegrationTestCase):
     #exception rule
     def create_completed_user_book(
             self,
-            user_id: int,
+            token: str,
             book_id: int,
     ) -> None:
         response = self.client.post(
             "/api/user-books/",
             json={
-                "user_id": user_id,
                 "book_id": book_id,
                 "reading_status": "completed",
             },
+            headers=self.auth_headers(token),
         )
 
         self.assertEqual(
@@ -37,20 +37,6 @@ class TestCreateReview(IntegrationTestCase):
                 select(models.Review)
             )
         )
-
-    # Review tarvitsee olemassa olevan käyttäjän --> user_id on vierasavain users-tauluun
-    def create_user(self) -> int:
-
-        response = self.client.post(
-            "/api/users/",
-            json={
-                "username": "testuser",
-                "email": "test@example.com",
-                "password": "salasana123",
-            },
-        )
-
-        return response.json()["id"]
 
     # Review tarvitsee olemassa olevan kirjan --> book_id on vierasavain books-tauluun
     def create_book(self) -> int:
@@ -67,14 +53,16 @@ class TestCreateReview(IntegrationTestCase):
     def test_returns_201_and_created_review(self):
         #Tarkistetaan että onnistunut pyyntö palauttaa 201 Created ja luodun arvostelun tiedot.
 
-        user_id = self.create_user()
+        user_id, token = (
+            self.create_user_and_get_token()
+        )
+
         book_id = self.create_book()
 
         self.create_completed_user_book(
-            user_id,
+            token,
             book_id,
         )
-
         response = self.client.post(
             URL,
             json={
@@ -119,11 +107,14 @@ class TestCreateReview(IntegrationTestCase):
     def test_saves_review_to_database(self):
         # Tarkistetaan että arvostelu tallentuu tietokantaan
 
-        user_id = self.create_user()
+        user_id, token = (
+            self.create_user_and_get_token()
+        )
+
         book_id = self.create_book()
 
         self.create_completed_user_book(
-            user_id,
+            token,
             book_id,
         )
 
@@ -168,11 +159,14 @@ class TestCreateReview(IntegrationTestCase):
     def test_allows_missing_review_text(self):
         # review_text on vapaaehtoinen kenttä. Arvostelun luomisen pitää onnistua ilman review_text-arvoa.
 
-        user_id = self.create_user()
+        user_id, token = (
+            self.create_user_and_get_token()
+        )
+
         book_id = self.create_book()
 
         self.create_completed_user_book(
-            user_id,
+            token,
             book_id,
         )
 
@@ -197,7 +191,10 @@ class TestCreateReview(IntegrationTestCase):
     def test_invalid_request_returns_422(self):
         # Virheellisen syötteen pitää palauttaa 422. Tietokantaan ei saa tallentua uutta arvostelua
 
-        user_id = self.create_user()
+        user_id, _ = (
+            self.create_user_and_get_token()
+        )
+
         book_id = self.create_book()
 
         cases = {
@@ -266,7 +263,10 @@ class TestCreateReview(IntegrationTestCase):
     def test_returns_400_if_book_not_completed(
             self,
     ):
-        user_id = self.create_user()
+        user_id, _ = (
+            self.create_user_and_get_token()
+        )
+
         book_id = self.create_book()
 
         response = self.client.post(

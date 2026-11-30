@@ -24,11 +24,12 @@ class UserBookService(
 
     def create(
         self,
+        user_id: int,
         req: CreateUserBookReq,
     ) -> models.UserBook:
 
         user_book = models.UserBook(
-            user_id=req.user_id,
+            user_id=user_id,
             book_id=req.book_id,
             started_at=req.started_at,
             finished_at=req.finished_at,
@@ -45,11 +46,15 @@ class UserBookService(
 
     def get_all(
         self,
+        user_id: int,
     ) -> list[models.UserBook]:
 
         return (
             self.__repository
             .query(models.UserBook)
+            .filter(
+                models.UserBook.user_id == user_id,
+            )
             .all()
         )
 
