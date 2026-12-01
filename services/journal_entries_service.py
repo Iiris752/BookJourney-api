@@ -22,6 +22,7 @@ class JournalEntryService(
 
     def create(
         self,
+        user_id: int,
         req: CreateJournalEntryReq,
     ) -> models.JournalEntry:
 
@@ -32,7 +33,7 @@ class JournalEntryService(
             quote_page=req.quote_page,
             rating=req.rating,
             entry_date=req.entry_date,
-            user_id=req.user_id,
+            user_id=user_id,
             book_id=req.book_id,
         )
 
@@ -44,16 +45,21 @@ class JournalEntryService(
 
     def get_all(
         self,
+        user_id: int,
     ) -> list[models.JournalEntry]:
 
         return (
             self.__repository
             .query(models.JournalEntry)
+            .filter(
+                models.JournalEntry.user_id == user_id,
+            )
             .all()
         )
 
     def get_by_id(
         self,
+        user_id: int,
         entry_id: int,
     ) -> models.JournalEntry:
 
@@ -61,7 +67,8 @@ class JournalEntryService(
             self.__repository
             .query(models.JournalEntry)
             .filter(
-                models.JournalEntry.id == entry_id
+                models.JournalEntry.id == entry_id,
+                models.JournalEntry.user_id == user_id,
             )
             .first()
         )
@@ -75,17 +82,14 @@ class JournalEntryService(
 
     def update(
         self,
+        user_id: int,
         entry_id: int,
         req: UpdateJournalEntryReq,
     ) -> models.JournalEntry:
 
-        entry = (
-            self.__repository
-            .query(models.JournalEntry)
-            .filter(
-                models.JournalEntry.id == entry_id
-            )
-            .first()
+        entry = self.get_by_id(
+            user_id,
+            entry_id,
         )
 
         if entry is None:
@@ -107,16 +111,13 @@ class JournalEntryService(
 
     def delete(
         self,
+        user_id: int,
         entry_id: int,
     ) -> None:
 
-        entry = (
-            self.__repository
-            .query(models.JournalEntry)
-            .filter(
-                models.JournalEntry.id == entry_id
-            )
-            .first()
+        entry = self.get_by_id(
+            user_id,
+            entry_id,
         )
 
         if entry is None:
