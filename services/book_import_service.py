@@ -365,15 +365,26 @@ class BookImportService(ABCBookImportService):
             "authors",
             [],
         )
-        #käydään authorit läpi
+
+        processed_author_keys = set()
+
+        # käydään kirjailijat läpi
         for author_data in authors:
-            #haetaan author key
+
             author_key = (
                 author_data["author"]["key"]
             )
+
+            #jos sama authorkey esiintyy kahdesti, toista HTTP kutsua ei tehdä
+            if author_key in processed_author_keys:
+                continue
+
+            processed_author_keys.add(author_key)
+
             author_name = (
                 self.get_author_name(author_key)
             )
+
             # pilkotaan etu- ja sukunimi
             parts = author_name.split()
 
@@ -385,6 +396,7 @@ class BookImportService(ABCBookImportService):
                     parts[:-1]
                 )
                 last_name = parts[-1]
+
             #tarkistetaan lötyykö author
             author = (
                 self.__repository
@@ -397,6 +409,7 @@ class BookImportService(ABCBookImportService):
                 )
                 .first()
             )
+
             #luodaan author tarvittaessa
             if author is None:
                 author = models.Author(
@@ -409,6 +422,7 @@ class BookImportService(ABCBookImportService):
                 )
 
                 self.__repository.flush()
+
             #tarkistetaan book author
             existing_link = (
                 self.__repository
@@ -421,6 +435,7 @@ class BookImportService(ABCBookImportService):
                 )
                 .first()
             )
+
             #luodaan book author
             if existing_link is None:
                 self.__repository.add(
@@ -429,6 +444,8 @@ class BookImportService(ABCBookImportService):
                         author_id=author.id,
                     )
                 )
+
+                self.__repository.flush()
 
         # HAETAAN TAGIT JA GENRET
 
