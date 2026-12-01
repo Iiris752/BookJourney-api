@@ -28,6 +28,7 @@ class FakeReadingGoalService(
 
     def create(
         self,
+        user_id: int,
         req: CreateReadingGoalReq,
     ) -> models.ReadingGoal:
 
@@ -40,7 +41,7 @@ class FakeReadingGoalService(
             target_value=req.target_value,
             current_value=0,
             year=req.year,
-            user_id=req.user_id,
+            user_id=user_id,
         )
 
         self._goals.append(goal)
@@ -49,6 +50,7 @@ class FakeReadingGoalService(
 
     def get_all(
             self,
+            user_id: int,
     ) -> list[models.ReadingGoal]:
 
         if self._raises:
@@ -58,6 +60,7 @@ class FakeReadingGoalService(
 
     def get_by_id(
             self,
+            user_id: int,
             goal_id: int,
     ) -> models.ReadingGoal:
 
@@ -72,6 +75,7 @@ class FakeReadingGoalService(
 
     def update(
             self,
+            user_id: int,
             goal_id: int,
             req: UpdateReadingGoalReq,
     ) -> models.ReadingGoal:
@@ -92,6 +96,7 @@ class FakeReadingGoalService(
 
     def delete(
             self,
+            user_id: int,
             goal_id: int,
     ) -> None:
 
