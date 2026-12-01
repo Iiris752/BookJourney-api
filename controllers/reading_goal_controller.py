@@ -1,9 +1,10 @@
 from typing import Annotated
 
 from fastapi import APIRouter, Depends, status
+
+import dtos.reading_goals
 import models
 from dependencies import get_logged_in_user
-import dtos.reading_goals
 from factories.services import create_reading_goal_service
 from services.abc_reading_goals_service import (
     ABCReadingGoalService,
