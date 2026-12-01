@@ -22,6 +22,7 @@ class ReadingGoalService(
 
     def create(
         self,
+        user_id: int,
         req: CreateReadingGoalReq
     ) -> models.ReadingGoal:
 
@@ -29,7 +30,7 @@ class ReadingGoalService(
             title=req.title,
             target_value=req.target_value,
             year=req.year,
-            user_id=req.user_id,
+            user_id=user_id,
         )
 
         self.__repository.add(goal)
@@ -40,23 +41,29 @@ class ReadingGoalService(
 
     def get_all(
         self,
+        user_id: int,
     ) -> list[models.ReadingGoal]:
 
         return (
             self.__repository
             .query(models.ReadingGoal)
+            .filter(models.ReadingGoal.user_id == user_id)
             .all()
         )
 
     def get_by_id(
             self,
+            user_id: int,
             goal_id: int,
     ) -> models.ReadingGoal:
 
         goal = (
             self.__repository
             .query(models.ReadingGoal)
-            .filter(models.ReadingGoal.id == goal_id)
+            .filter(
+                models.ReadingGoal.id == goal_id,
+                models.ReadingGoal.user_id == user_id,
+            )
             .first()
         )
 
@@ -68,21 +75,15 @@ class ReadingGoalService(
 
     def update(
             self,
+            user_id: int,
             goal_id: int,
             req: UpdateReadingGoalReq,
     ) -> models.ReadingGoal:
 
-        goal = (
-            self.__repository
-            .query(models.ReadingGoal)
-            .filter(models.ReadingGoal.id == goal_id)
-            .first()
+        goal = self.get_by_id(
+            user_id,
+            goal_id,
         )
-
-        if goal is None:
-            raise ValueError(
-                "Reading goal not found"
-            )
 
         goal.title = req.title
         goal.target_value = req.target_value
@@ -96,20 +97,14 @@ class ReadingGoalService(
 
     def delete(
             self,
+            user_id: int,
             goal_id: int
     ) -> None:
 
-        goal = (
-            self.__repository
-            .query(models.ReadingGoal)
-            .filter(models.ReadingGoal.id == goal_id)
-            .first()
+        goal = self.get_by_id(
+            user_id,
+            goal_id,
         )
-
-        if goal is None:
-            raise ValueError(
-                "Reading goal not found"
-            )
 
         self.__repository.delete(goal)
         self.__repository.commit()
