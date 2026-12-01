@@ -15,12 +15,13 @@ class NoteService(ABCNoteService):
 
     def create(
         self,
+        user_id: int,
         req: CreateNoteReq,
     ) -> models.Note:
 
         note = models.Note(
             note_text=req.note_text,
-            user_id=req.user_id,
+            user_id=user_id,
             book_id=req.book_id,
         )
 
@@ -30,7 +31,10 @@ class NoteService(ABCNoteService):
 
         return note
 
-    def get_all(self) -> list[models.Note]:
+    def get_all(
+            self,
+            user_id: int,
+    ) -> list[models.Note]:
 
         return (
             self.__repository
@@ -40,6 +44,7 @@ class NoteService(ABCNoteService):
 
     def get_by_id(
         self,
+        user_id: int,
         note_id: int,
     ) -> models.Note:
 
@@ -57,6 +62,7 @@ class NoteService(ABCNoteService):
 
     def update(
         self,
+        user_id: int,
         note_id: int,
         req: UpdateNoteReq,
     ) -> models.Note:
@@ -80,6 +86,7 @@ class NoteService(ABCNoteService):
 
     def delete(
         self,
+        user_id: int,
         note_id: int,
     ) -> None:
 
