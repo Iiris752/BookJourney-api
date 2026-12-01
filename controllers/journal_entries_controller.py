@@ -1,9 +1,10 @@
 from typing import Annotated
 
 from fastapi import APIRouter, Depends, status
+
+import dtos.journal_entries
 import models
 from dependencies import get_logged_in_user
-import dtos.journal_entries
 from factories.services import (
     create_journal_entry_service,
 )
