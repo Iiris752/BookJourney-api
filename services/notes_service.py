@@ -10,7 +10,10 @@ from services.abc_notes_service import ABCNoteService
 
 class NoteService(ABCNoteService):
 
-    def __init__(self, repository: Session):
+    def __init__(
+        self,
+        repository: Session,
+    ):
         self.__repository = repository
 
     def create(
@@ -32,13 +35,16 @@ class NoteService(ABCNoteService):
         return note
 
     def get_all(
-            self,
-            user_id: int,
+        self,
+        user_id: int,
     ) -> list[models.Note]:
 
         return (
             self.__repository
             .query(models.Note)
+            .filter(
+                models.Note.user_id == user_id,
+            )
             .all()
         )
 
@@ -51,12 +57,17 @@ class NoteService(ABCNoteService):
         note = (
             self.__repository
             .query(models.Note)
-            .filter(models.Note.id == note_id)
+            .filter(
+                models.Note.id == note_id,
+                models.Note.user_id == user_id,
+            )
             .first()
         )
 
         if note is None:
-            raise ValueError("Note not found")
+            raise ValueError(
+                "Note not found"
+            )
 
         return note
 
@@ -67,15 +78,10 @@ class NoteService(ABCNoteService):
         req: UpdateNoteReq,
     ) -> models.Note:
 
-        note = (
-            self.__repository
-            .query(models.Note)
-            .filter(models.Note.id == note_id)
-            .first()
+        note = self.get_by_id(
+            user_id,
+            note_id,
         )
-
-        if note is None:
-            raise ValueError("Note not found")
 
         note.note_text = req.note_text
 
@@ -90,15 +96,10 @@ class NoteService(ABCNoteService):
         note_id: int,
     ) -> None:
 
-        note = (
-            self.__repository
-            .query(models.Note)
-            .filter(models.Note.id == note_id)
-            .first()
+        note = self.get_by_id(
+            user_id,
+            note_id,
         )
-
-        if note is None:
-            raise ValueError("Note not found")
 
         self.__repository.delete(note)
         self.__repository.commit()
