@@ -6,6 +6,9 @@ import dtos.reviews
 from factories.services import create_review_service
 from services.abc_reviews_service import ABCReviewService
 
+import models
+from dependencies import get_logged_in_user
+
 router = APIRouter(
     prefix="/api/reviews",
     tags=["reviews"],
@@ -16,6 +19,10 @@ ReviewServ = Annotated[
     Depends(create_review_service),
 ]
 
+LoggedInUser = Annotated[
+    models.User,
+    Depends(get_logged_in_user),
+]
 
 @router.post(
     "/",
@@ -24,10 +31,13 @@ ReviewServ = Annotated[
 
 def create(
     req: dtos.reviews.CreateReviewReq,
+    logged_in_user: LoggedInUser,
     _service: ReviewServ,
 ) -> dtos.reviews.ReviewDto:
 
-    return _service.create(req)
+    return _service.create(
+        logged_in_user.id,
+        req)
 
 
 @router.get("/")

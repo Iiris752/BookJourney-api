@@ -16,7 +16,6 @@ class ReviewDto(BaseModel):
     created_at: datetime
 
 class CreateReviewReq(BaseModel):
-    user_id: int
     book_id: int
 
     review_text: Optional[str] = None
