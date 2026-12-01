@@ -25,6 +25,7 @@ class ReviewService(
 
     def create(
         self,
+        user_id: int,
         req: CreateReviewReq,
     ) -> models.Review:
 
@@ -32,7 +33,7 @@ class ReviewService(
             self.__repository
             .query(models.UserBook)
             .filter(
-                models.UserBook.user_id == req.user_id,
+                models.UserBook.user_id == user_id,
                 models.UserBook.book_id == req.book_id,
             )
             .first()
@@ -47,7 +48,7 @@ class ReviewService(
             )
 
         review = models.Review(
-            user_id=req.user_id,
+            user_id=user_id,
             book_id=req.book_id,
             review_text=req.review_text,
             rating=req.rating,
