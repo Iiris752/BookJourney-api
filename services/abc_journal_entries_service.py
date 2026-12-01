@@ -12,17 +12,22 @@ class ABCJournalEntryService(abc.ABC):
     @abc.abstractmethod
     def create(
         self,
+        user_id: int,
         req: CreateJournalEntryReq,
     ) -> models.JournalEntry:
         raise NotImplementedError()
 
     @abc.abstractmethod
-    def get_all(self) -> list[models.JournalEntry]:
+    def get_all(
+            self,
+            user_id: int,
+    ) -> list[models.JournalEntry]:
         raise NotImplementedError()
 
     @abc.abstractmethod
     def get_by_id(
         self,
+        user_id: int,
         entry_id: int,
     ) -> models.JournalEntry:
         raise NotImplementedError()
@@ -30,6 +35,7 @@ class ABCJournalEntryService(abc.ABC):
     @abc.abstractmethod
     def update(
         self,
+        user_id: int,
         entry_id: int,
         req: UpdateJournalEntryReq,
     ) -> models.JournalEntry:
@@ -38,6 +44,7 @@ class ABCJournalEntryService(abc.ABC):
     @abc.abstractmethod
     def delete(
         self,
+        user_id: int,
         entry_id: int,
     ) -> None:
         raise NotImplementedError()
