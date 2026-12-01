@@ -10,23 +10,32 @@ from dtos.reviews import CreateReviewReq
 from services.reviews_service import ReviewService
 
 
-#testiluokan luonti
 class ReviewServiceTests(unittest.TestCase):
-    #testiympäristön valmistelu
+
     def setUp(self):
-        self.engine = create_engine("sqlite:///:memory:")
+        self.engine = create_engine(
+            "sqlite:///:memory:"
+        )
 
-        Base.metadata.create_all(self.engine)
+        Base.metadata.create_all(
+            self.engine
+        )
 
-        self.session = sessionmaker(bind=self.engine)()
+        self.session = sessionmaker(
+            bind=self.engine
+        )()
 
-        self.service = ReviewService(self.session)
-    #siivotaan testiympäristö jokaisen testin jälkeen:
+        self.service = ReviewService(
+            self.session
+        )
+
     def tearDown(self):
         self.session.close()
         self.engine.dispose()
-    #apumetodi create user, luodaan testidataa
-    def create_user(self) -> models.User:
+
+    def create_user(
+        self,
+    ) -> models.User:
 
         user = models.User(
             username="testuser",
@@ -38,16 +47,20 @@ class ReviewServiceTests(unittest.TestCase):
         self.session.commit()
 
         return user
-    #apumetodi kirja
-    def create_book(self) -> models.Book:
 
-        book = models.Book(title="Test Book")
+    def create_book(
+        self,
+    ) -> models.Book:
+
+        book = models.Book(
+            title="Test Book"
+        )
 
         self.session.add(book)
         self.session.commit()
 
         return book
-    #apumetodi luettu kirja
+
     def create_completed_user_book(
         self,
         user_id: int,
@@ -62,8 +75,10 @@ class ReviewServiceTests(unittest.TestCase):
 
         self.session.add(user_book)
         self.session.commit()
-    #ensimmäinen testi: arvostelun luonti onnistuu:
-    def test_create_review_returns_review(self):
+
+    def test_create_review_returns_review(
+        self,
+    ):
 
         user = self.create_user()
         book = self.create_book()
@@ -74,12 +89,12 @@ class ReviewServiceTests(unittest.TestCase):
         )
 
         created = self.service.create(
+            user.id,
             CreateReviewReq(
-                user_id=user.id,
                 book_id=book.id,
                 review_text="Excellent",
                 rating=5,
-            )
+            ),
         )
 
         self.assertEqual(
@@ -101,7 +116,7 @@ class ReviewServiceTests(unittest.TestCase):
             5,
             created.rating,
         )
-    # toinen testi: arvostelun luonti epäonnistuu
+
     def test_create_review_raises_business_rule_exception_when_book_not_completed(
         self,
     ):
@@ -109,16 +124,18 @@ class ReviewServiceTests(unittest.TestCase):
         user = self.create_user()
         book = self.create_book()
 
-        with self.assertRaises(BusinessRuleException):
+        with self.assertRaises(
+            BusinessRuleException
+        ):
             self.service.create(
+                user.id,
                 CreateReviewReq(
-                    user_id=user.id,
                     book_id=book.id,
                     review_text="Excellent",
                     rating=5,
-                )
+                ),
             )
-    #testi: kaikkien arvostelujen hakeminen
+
     def test_get_all_returns_created_reviews(
         self,
     ):
@@ -132,15 +149,17 @@ class ReviewServiceTests(unittest.TestCase):
         )
 
         self.service.create(
+            user.id,
             CreateReviewReq(
-                user_id=user.id,
                 book_id=book.id,
                 review_text="Excellent",
                 rating=5,
-            )
+            ),
         )
 
-        reviews = self.service.get_all()
+        reviews = self.service.get_all(
+            user.id,
+        )
 
         self.assertEqual(
             1,
