@@ -62,11 +62,15 @@ class ReviewService(
 
     def get_all(
         self,
+        user_id: int,
     ) -> list[models.Review]:
 
         return (
             self.__repository
             .query(models.Review)
+            .filter(
+                models.Review.user_id == user_id,
+            )
             .all()
         )
 

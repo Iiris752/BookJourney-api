@@ -17,6 +17,7 @@ class ABCReviewService(abc.ABC):
     @abc.abstractmethod
     def get_all(
             self,
+            user_id: int,
     ) -> list[models.Review]:
         raise NotImplementedError()
 
