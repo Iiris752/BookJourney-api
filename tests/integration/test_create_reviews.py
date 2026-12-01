@@ -161,7 +161,7 @@ class TestCreateReview(IntegrationTestCase):
     def test_allows_missing_review_text(self):
         # review_text on vapaaehtoinen kenttä
 
-        user_id, token = (
+        _, token = (
             self.create_user_and_get_token()
         )
 

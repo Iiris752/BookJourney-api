@@ -4,13 +4,13 @@ from datetime import datetime
 from fastapi.testclient import TestClient
 
 import models
+from dependencies import get_logged_in_user
 from factories.services import create_review_service
 from main import app
 from tests.unit.fakes.fake_review_service import (
     FakeReviewService,
 )
 
-from dependencies import get_logged_in_user
 
 #lisätään helper JWT:n takia:
 def fake_logged_in_user():

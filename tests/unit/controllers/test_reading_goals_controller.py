@@ -3,13 +3,13 @@ import unittest
 from fastapi.testclient import TestClient
 
 import models
+from dependencies import get_logged_in_user
 from factories.services import create_reading_goal_service
 from main import app
 from tests.unit.fakes.fake_reading_goal_service import (
     FakeReadingGoalService,
 )
 
-from dependencies import get_logged_in_user
 
 #lisätään helper JWT:n takia:
 def fake_logged_in_user():
