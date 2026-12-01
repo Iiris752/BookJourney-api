@@ -92,11 +92,6 @@ class JournalEntryService(
             entry_id,
         )
 
-        if entry is None:
-            raise ValueError(
-                "Journal entry not found"
-            )
-
         entry.title = req.title
         entry.thoughts = req.thoughts
         entry.favourite_quote = req.favourite_quote
@@ -119,11 +114,6 @@ class JournalEntryService(
             user_id,
             entry_id,
         )
-
-        if entry is None:
-            raise ValueError(
-                "Journal entry not found"
-            )
 
         self.__repository.delete(entry)
         self.__repository.commit()
