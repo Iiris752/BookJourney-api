@@ -29,6 +29,7 @@ class FakeJournalEntryService(
 
     def create(
         self,
+        user_id: int,
         req: CreateJournalEntryReq,
     ) -> models.JournalEntry:
 
@@ -43,7 +44,7 @@ class FakeJournalEntryService(
             quote_page=req.quote_page,
             rating=req.rating,
             entry_date=req.entry_date,
-            user_id=req.user_id,
+            user_id=user_id,
             book_id=req.book_id,
             created_at=datetime.now(),
             updated_at=datetime.now(),
@@ -55,6 +56,7 @@ class FakeJournalEntryService(
 
     def get_all(
         self,
+        user_id: int,
     ) -> list[models.JournalEntry]:
 
         if self._raises:
@@ -64,6 +66,7 @@ class FakeJournalEntryService(
 
     def get_by_id(
         self,
+        user_id: int,
         entry_id: int,
     ) -> models.JournalEntry:
 
@@ -80,6 +83,7 @@ class FakeJournalEntryService(
 
     def update(
         self,
+        user_id: int,
         entry_id: int,
         req: UpdateJournalEntryReq,
     ) -> models.JournalEntry:
@@ -110,6 +114,7 @@ class FakeJournalEntryService(
 
     def delete(
         self,
+        user_id: int,
         entry_id: int,
     ) -> None:
 

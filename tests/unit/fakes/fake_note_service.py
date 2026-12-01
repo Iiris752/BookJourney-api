@@ -23,6 +23,7 @@ class FakeNoteService(ABCNoteService):
 
     def create(
         self,
+        user_id: int,
         req: CreateNoteReq,
     ) -> models.Note:
 
@@ -32,7 +33,7 @@ class FakeNoteService(ABCNoteService):
         note = models.Note(
             id=1,
             note_text=req.note_text,
-            user_id=req.user_id,
+            user_id=user_id,
             book_id=req.book_id,
             created_at=datetime.now(),
             updated_at=datetime.now(),
@@ -42,7 +43,10 @@ class FakeNoteService(ABCNoteService):
 
         return note
 
-    def get_all(self) -> list[models.Note]:
+    def get_all(
+            self,
+            user_id: int,
+    ) -> list[models.Note]:
 
         if self._raises:
             raise self._raises
@@ -51,6 +55,7 @@ class FakeNoteService(ABCNoteService):
 
     def get_by_id(
         self,
+        user_id: int,
         note_id: int,
     ) -> models.Note:
 
@@ -65,6 +70,7 @@ class FakeNoteService(ABCNoteService):
 
     def update(
         self,
+        user_id: int,
         note_id: int,
         req: UpdateNoteReq,
     ) -> models.Note:
@@ -82,6 +88,7 @@ class FakeNoteService(ABCNoteService):
 
     def delete(
         self,
+        user_id: int,
         note_id: int,
     ) -> None:
 
