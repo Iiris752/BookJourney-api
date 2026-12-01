@@ -22,8 +22,6 @@ class CreateNoteReq(BaseModel):
     note_text: str = Field(
         min_length=1,
     )
-
-    user_id: int
     book_id: int
 
 
