@@ -79,16 +79,16 @@ def update(
 
 
 @router.delete(
-    "/{user_id}/{book_id}",
+    "/{book_id}",
     status_code=status.HTTP_204_NO_CONTENT,
 )
 def delete(
-    user_id: int,
     book_id: int,
+    logged_in_user: LoggedInUser,
     _service: ReviewServ,
 ):
 
     _service.delete(
-        user_id,
+        logged_in_user,
         book_id,
     )
