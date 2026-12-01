@@ -10,6 +10,19 @@ from tests.unit.fakes.fake_review_service import (
     FakeReviewService,
 )
 
+from dependencies import get_logged_in_user
+
+#lisätään helper JWT:n takia:
+def fake_logged_in_user():
+
+    return models.User(
+        id=1,
+        username="testuser",
+        email="test@example.com",
+        password_hash="hash",
+        role="user",
+    )
+
 
 class ReviewsControllerTests(
     unittest.TestCase,
@@ -27,10 +40,13 @@ class ReviewsControllerTests(
             create_review_service
         ] = lambda: FakeReviewService()
 
+        app.dependency_overrides[
+            get_logged_in_user
+        ] = fake_logged_in_user
+
         response = self.client.post(
             "/api/reviews/",
             json={
-                "user_id": 1,
                 "book_id": 1,
                 "review_text": "Great book",
                 "rating": 5,
@@ -48,6 +64,9 @@ class ReviewsControllerTests(
         )
 
     def test_get_all_returns_200(self):
+        app.dependency_overrides[
+            get_logged_in_user
+        ] = fake_logged_in_user
 
         reviews = [
             models.Review(
@@ -78,6 +97,9 @@ class ReviewsControllerTests(
         )
 
     def test_get_by_id_returns_200(self):
+        app.dependency_overrides[
+            get_logged_in_user
+        ] = fake_logged_in_user
 
         reviews = [
             models.Review(
@@ -94,7 +116,7 @@ class ReviewsControllerTests(
         ] = lambda: FakeReviewService(reviews)
 
         response = self.client.get(
-            "/api/reviews/1/1"
+            "/api/reviews/1"
         )
 
         self.assertEqual(
@@ -108,6 +130,9 @@ class ReviewsControllerTests(
         )
 
     def test_update_returns_200(self):
+        app.dependency_overrides[
+            get_logged_in_user
+        ] = fake_logged_in_user
 
         reviews = [
             models.Review(
@@ -124,7 +149,7 @@ class ReviewsControllerTests(
         ] = lambda: FakeReviewService(reviews)
 
         response = self.client.put(
-            "/api/reviews/1/1",
+            "/api/reviews/1",
             json={
                 "review_text": "Updated review",
                 "rating": 5,
@@ -147,6 +172,9 @@ class ReviewsControllerTests(
         )
 
     def test_delete_returns_204(self):
+        app.dependency_overrides[
+            get_logged_in_user
+        ] = fake_logged_in_user
 
         reviews = [
             models.Review(
@@ -163,7 +191,7 @@ class ReviewsControllerTests(
         ] = lambda: FakeReviewService(reviews)
 
         response = self.client.delete(
-            "/api/reviews/1/1"
+            "/api/reviews/1"
         )
 
         self.assertEqual(

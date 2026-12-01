@@ -29,6 +29,7 @@ class FakeReviewService(
 
     def create(
         self,
+        user_id: int,
         req: CreateReviewReq,
     ) -> models.Review:
 
@@ -36,7 +37,7 @@ class FakeReviewService(
             raise self._raises
 
         review = models.Review(
-            user_id=req.user_id,
+            user_id=user_id,
             book_id=req.book_id,
             review_text=req.review_text,
             rating=req.rating,
@@ -49,6 +50,7 @@ class FakeReviewService(
 
     def get_all(
         self,
+        user_id: int,
     ) -> list[models.Review]:
 
         if self._raises:
