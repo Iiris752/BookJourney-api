@@ -89,6 +89,6 @@ def delete(
 ):
 
     _service.delete(
-        logged_in_user,
+        logged_in_user.id,
         book_id,
     )
