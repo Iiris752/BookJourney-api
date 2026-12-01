@@ -53,7 +53,6 @@ class CreateJournalEntryReq(BaseModel):
 
     entry_date: date
 
-    user_id: int
     book_id: int
 
 
