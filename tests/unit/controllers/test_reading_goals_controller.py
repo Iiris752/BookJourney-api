@@ -3,11 +3,24 @@ import unittest
 from fastapi.testclient import TestClient
 
 import models
+from dependencies import get_logged_in_user
 from factories.services import create_reading_goal_service
 from main import app
 from tests.unit.fakes.fake_reading_goal_service import (
     FakeReadingGoalService,
 )
+
+
+#lisätään helper JWT:n takia:
+def fake_logged_in_user():
+
+    return models.User(
+        id=1,
+        username="testuser",
+        email="test@example.com",
+        password_hash="hash",
+        role="user",
+    )
 
 
 class ReadingGoalsControllerTests(
@@ -26,13 +39,16 @@ class ReadingGoalsControllerTests(
             create_reading_goal_service
         ] = lambda: FakeReadingGoalService()
 
+        app.dependency_overrides[
+            get_logged_in_user
+        ] = fake_logged_in_user
+
         response = self.client.post(
             "/api/reading-goals/",
             json={
                 "title": "50 books",
                 "target_value": 50,
                 "year": 2027,
-                "user_id": 1,
             },
         )
 
@@ -47,6 +63,9 @@ class ReadingGoalsControllerTests(
         )
 
     def test_get_all_returns_200(self):
+        app.dependency_overrides[
+            get_logged_in_user
+        ] = fake_logged_in_user
 
         goals = [
             models.ReadingGoal(
@@ -78,6 +97,9 @@ class ReadingGoalsControllerTests(
         )
 
     def test_get_by_id_returns_200(self):
+        app.dependency_overrides[
+            get_logged_in_user
+        ] = fake_logged_in_user
 
         goals = [
             models.ReadingGoal(
@@ -109,6 +131,9 @@ class ReadingGoalsControllerTests(
         )
 
     def test_update_returns_200(self):
+        app.dependency_overrides[
+            get_logged_in_user
+        ] = fake_logged_in_user
 
         goals = [
             models.ReadingGoal(
@@ -146,6 +171,9 @@ class ReadingGoalsControllerTests(
         )
 
     def test_delete_returns_204(self):
+        app.dependency_overrides[
+            get_logged_in_user
+        ] = fake_logged_in_user
 
         goals = [
             models.ReadingGoal(

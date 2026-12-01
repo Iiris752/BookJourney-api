@@ -9,6 +9,7 @@ class ABCReviewService(abc.ABC):
     @abc.abstractmethod
     def create(
         self,
+        user_id: int,
         req: CreateReviewReq,
     ) -> models.Review:
         raise NotImplementedError()
@@ -16,6 +17,7 @@ class ABCReviewService(abc.ABC):
     @abc.abstractmethod
     def get_all(
             self,
+            user_id: int,
     ) -> list[models.Review]:
         raise NotImplementedError()
 

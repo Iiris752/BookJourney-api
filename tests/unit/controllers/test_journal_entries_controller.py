@@ -4,6 +4,7 @@ from datetime import date, datetime
 from fastapi.testclient import TestClient
 
 import models
+from dependencies import get_logged_in_user
 from factories.services import (
     create_journal_entry_service,
 )
@@ -12,6 +13,17 @@ from tests.unit.fakes.fake_journal_entry_service import (
     FakeJournalEntryService,
 )
 
+
+#lisätään helper JWT:n takia:
+def fake_logged_in_user():
+
+    return models.User(
+        id=1,
+        username="testuser",
+        email="test@example.com",
+        password_hash="hash",
+        role="user",
+    )
 
 class JournalEntriesControllerTests(
     unittest.TestCase,
@@ -29,6 +41,10 @@ class JournalEntriesControllerTests(
             create_journal_entry_service
         ] = lambda: FakeJournalEntryService()
 
+        app.dependency_overrides[
+            get_logged_in_user
+        ] = fake_logged_in_user
+
         response = self.client.post(
             "/api/journal-entries/",
             json={
@@ -38,7 +54,6 @@ class JournalEntriesControllerTests(
                 "quote_page": 1,
                 "rating": 5,
                 "entry_date": "2026-11-10",
-                "user_id": 1,
                 "book_id": 1,
             },
         )
@@ -54,6 +69,9 @@ class JournalEntriesControllerTests(
         )
 
     def test_get_all_returns_200(self):
+        app.dependency_overrides[
+            get_logged_in_user
+        ] = fake_logged_in_user
 
         entries = [
             models.JournalEntry(
@@ -92,6 +110,9 @@ class JournalEntriesControllerTests(
         )
 
     def test_get_by_id_returns_200(self):
+        app.dependency_overrides[
+            get_logged_in_user
+        ] = fake_logged_in_user
 
         entries = [
             models.JournalEntry(
@@ -130,6 +151,9 @@ class JournalEntriesControllerTests(
         )
 
     def test_update_returns_200(self):
+        app.dependency_overrides[
+            get_logged_in_user
+        ] = fake_logged_in_user
 
         entries = [
             models.JournalEntry(
@@ -176,6 +200,9 @@ class JournalEntriesControllerTests(
         )
 
     def test_delete_returns_204(self):
+        app.dependency_overrides[
+            get_logged_in_user
+        ] = fake_logged_in_user
 
         entries = [
             models.JournalEntry(

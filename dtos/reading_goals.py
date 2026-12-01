@@ -15,7 +15,6 @@ class CreateReadingGoalReq(BaseModel):
     title: str = Field(min_length=1, max_length=300)
     target_value: int = Field(gt=0)
     year: int
-    user_id: int
 
 class UpdateReadingGoalReq(BaseModel):
     title: str = Field(min_length=1, max_length=300)

@@ -9,13 +9,14 @@ URL = "/api/reviews/"
 
 class TestCreateReview(IntegrationTestCase):
 
-    #metodi lisätty sitä varten, että kirjan lukustatus on valmis ja voidaan testata
-    #exception rule
+    # metodi lisätty sitä varten, että kirjan lukustatus on valmis
+    # ja voidaan testata exception rule
     def create_completed_user_book(
             self,
             token: str,
             book_id: int,
     ) -> None:
+
         response = self.client.post(
             "/api/user-books/",
             json={
@@ -38,7 +39,7 @@ class TestCreateReview(IntegrationTestCase):
             )
         )
 
-    # Review tarvitsee olemassa olevan kirjan --> book_id on vierasavain books-tauluun
+    # Review tarvitsee olemassa olevan kirjan
     def create_book(self) -> int:
 
         response = self.client.post(
@@ -51,7 +52,8 @@ class TestCreateReview(IntegrationTestCase):
         return response.json()["id"]
 
     def test_returns_201_and_created_review(self):
-        #Tarkistetaan että onnistunut pyyntö palauttaa 201 Created ja luodun arvostelun tiedot.
+        # Tarkistetaan että onnistunut pyyntö palauttaa 201
+        # ja luodun arvostelun tiedot
 
         user_id, token = (
             self.create_user_and_get_token()
@@ -63,14 +65,15 @@ class TestCreateReview(IntegrationTestCase):
             token,
             book_id,
         )
+
         response = self.client.post(
             URL,
             json={
-                "user_id": user_id,
                 "book_id": book_id,
                 "review_text": "Excellent book",
                 "rating": 5,
             },
+            headers=self.auth_headers(token),
         )
 
         self.assertEqual(
@@ -121,16 +124,15 @@ class TestCreateReview(IntegrationTestCase):
         self.client.post(
             URL,
             json={
-                "user_id": user_id,
                 "book_id": book_id,
                 "review_text": "Excellent book",
                 "rating": 5,
             },
+            headers=self.auth_headers(token),
         )
 
         saved = self.get_saved_reviews()
 
-        # Kantaan tallentuu yksi arvostelu
         self.assertEqual(
             len(saved),
             1,
@@ -157,9 +159,9 @@ class TestCreateReview(IntegrationTestCase):
         )
 
     def test_allows_missing_review_text(self):
-        # review_text on vapaaehtoinen kenttä. Arvostelun luomisen pitää onnistua ilman review_text-arvoa.
+        # review_text on vapaaehtoinen kenttä
 
-        user_id, token = (
+        _, token = (
             self.create_user_and_get_token()
         )
 
@@ -173,10 +175,10 @@ class TestCreateReview(IntegrationTestCase):
         response = self.client.post(
             URL,
             json={
-                "user_id": user_id,
                 "book_id": book_id,
                 "rating": 4,
             },
+            headers=self.auth_headers(token),
         )
 
         self.assertEqual(
@@ -189,9 +191,9 @@ class TestCreateReview(IntegrationTestCase):
         )
 
     def test_invalid_request_returns_422(self):
-        # Virheellisen syötteen pitää palauttaa 422. Tietokantaan ei saa tallentua uutta arvostelua
+        # Virheellisen syötteen pitää palauttaa 422
 
-        user_id, _ = (
+        _, token = (
             self.create_user_and_get_token()
         )
 
@@ -199,41 +201,30 @@ class TestCreateReview(IntegrationTestCase):
 
         cases = {
 
-            # Pakollinen user_id puuttuu
-            "missing-user-id": {
-                "book_id": book_id,
-                "rating": 5,
-            },
-
             # Pakollinen book_id puuttuu
             "missing-book-id": {
-                "user_id": user_id,
                 "rating": 5,
             },
 
             # Pakollinen rating puuttuu
             "missing-rating": {
-                "user_id": user_id,
                 "book_id": book_id,
             },
 
             # rating ge=1
             "zero-rating": {
-                "user_id": user_id,
                 "book_id": book_id,
                 "rating": 0,
             },
 
             # rating ge=1
             "negative-rating": {
-                "user_id": user_id,
                 "book_id": book_id,
                 "rating": -1,
             },
 
             # rating le=5
             "too-large-rating": {
-                "user_id": user_id,
                 "book_id": book_id,
                 "rating": 6,
             },
@@ -246,6 +237,7 @@ class TestCreateReview(IntegrationTestCase):
                 response = self.client.post(
                     URL,
                     json=payload,
+                    headers=self.auth_headers(token),
                 )
 
                 self.assertEqual(
@@ -253,17 +245,17 @@ class TestCreateReview(IntegrationTestCase):
                     422,
                 )
 
-                # Mikään virheellinen pyyntö ei saa tallentua tietokantaan
                 self.assertEqual(
                     self.get_saved_reviews(),
                     [],
                 )
 
-    # testaus jos kirja ei ole luettu valmiiksi, exception rulen takia
     def test_returns_400_if_book_not_completed(
             self,
     ):
-        user_id, _ = (
+        # Kirjaa ei ole merkitty luetuksi
+
+        _, token = (
             self.create_user_and_get_token()
         )
 
@@ -272,11 +264,11 @@ class TestCreateReview(IntegrationTestCase):
         response = self.client.post(
             URL,
             json={
-                "user_id": user_id,
                 "book_id": book_id,
                 "review_text": "Excellent book",
                 "rating": 5,
             },
+            headers=self.auth_headers(token),
         )
 
         self.assertEqual(
