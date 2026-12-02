@@ -8,6 +8,6 @@ Käyttöönotto:
 - aktivoi se: .\venv\Scripts\Activate
 - asenna riippuvuudet: pip install -r requirements.txt
 - luo projektin juureen .env tiedosto
-- suorita migraatiot: alembic upgrade head
-- käynnistä API: uvicorn main:app --reload ja avaa Swagger
-- Osa rajapinnoista on suojattu JWT-autentikoinnilla, joten luo käyttäjä ja kirjaudu sisään: kopioi JWT-token, paina yläkulmasta Authorize ja syötä token.
+
+
+kesken
