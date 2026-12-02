@@ -30,6 +30,25 @@ class UserBookService(
         req: CreateUserBookReq,
     ) -> models.UserBook:
 
+        # validointi
+        book = (
+            self.__repository
+            .query(models.Book)
+            .filter(
+                models.Book.id == req.book_id
+            )
+            .first()
+        )
+
+        if book is None:
+            raise ValueError("Book not found")
+
+        if (req.current_page is not None
+            and book.page_count is not None
+            and req.current_page > book.page_count
+        ):
+            raise ValueError("Current page cannot exceed page count")
+
         user_book = models.UserBook(
             user_id=user_id,
             book_id=req.book_id,
