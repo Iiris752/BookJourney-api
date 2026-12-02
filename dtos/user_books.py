@@ -25,6 +25,8 @@ class UserBookDto(BaseModel):
 
     progress_updated_at: Optional[datetime]
 
+    progress_percentage: Optional[float] = None
+
 
 class CreateUserBookReq(BaseModel):
 

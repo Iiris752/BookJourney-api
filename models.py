@@ -15,7 +15,7 @@ from sqlalchemy import (
     UniqueConstraint,
     func,
 )
-from sqlalchemy.orm import Mapped, mapped_column
+from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from db import Base
 
@@ -108,6 +108,11 @@ class Book(Base):
     cover_url: Mapped[Optional[str]] = mapped_column(
         String(300),
         nullable=True)
+
+    user_books = relationship(
+        "UserBook",
+        back_populates="book",
+    )
 
 # kirjailijat
 class Author(Base):
@@ -216,6 +221,26 @@ class UserBook(Base):
     progress_updated_at: Mapped[Optional[datetime]] = mapped_column(
         DateTime(timezone=True),
         nullable=True)
+
+    book = relationship(
+        "Book",
+        back_populates="user_books",
+    )
+
+    @property
+    def progress_percentage(
+        self,
+    ) -> float | None:
+
+        if (
+            self.current_page is None
+            or self.book is None
+            or self.book.page_count is None
+            or self.book.page_count == 0
+        ):
+            return None
+
+        return round((self.current_page / self.book.page_count) * 100, 1)
 
 
 # välitaulu kirjailija

@@ -1,3 +1,5 @@
+from __future__ import annotations
+
 from datetime import datetime
 
 from sqlalchemy.orm import Session
@@ -27,6 +29,25 @@ class UserBookService(
         user_id: int,
         req: CreateUserBookReq,
     ) -> models.UserBook:
+
+        # validointi
+        book = (
+            self.__repository
+            .query(models.Book)
+            .filter(
+                models.Book.id == req.book_id
+            )
+            .first()
+        )
+
+        if book is None:
+            raise ValueError("Book not found")
+
+        if (req.current_page is not None
+            and book.page_count is not None
+            and req.current_page > book.page_count
+        ):
+            raise ValueError("Current page cannot exceed page count")
 
         user_book = models.UserBook(
             user_id=user_id,
@@ -93,11 +114,32 @@ class UserBookService(
             book_id,
         )
 
+        # kirjan validointi
+        book = (self.__repository
+            .query(models.Book)
+            .filter(models.Book.id == book_id)
+            .first()
+        )
+
+        if (req.current_page is not None
+            and book is not None
+            and book.page_count is not None
+            and req.current_page > book.page_count
+        ):
+            raise ValueError("Current page cannot exceed page count")
+
         user_book.started_at = req.started_at
         user_book.finished_at = req.finished_at
         user_book.reading_status = req.reading_status
         user_book.current_page = req.current_page
         user_book.progress_updated_at = datetime.now()
+
+        if (req.current_page is not None
+            and book is not None
+            and book.page_count is not None
+            and req.current_page == book.page_count
+        ):
+            user_book.reading_status = ("completed")
 
         self.__repository.commit()
         self.__repository.refresh(user_book)
