@@ -134,6 +134,13 @@ class UserBookService(
         user_book.current_page = req.current_page
         user_book.progress_updated_at = datetime.now()
 
+        if (req.current_page is not None
+            and book is not None
+            and book.page_count is not None
+            and req.current_page == book.page_count
+        ):
+            user_book.reading_status = ("completed")
+
         self.__repository.commit()
         self.__repository.refresh(user_book)
 
