@@ -114,6 +114,20 @@ class UserBookService(
             book_id,
         )
 
+        # kirjan validointi
+        book = (self.__repository
+            .query(models.Book)
+            .filter(models.Book.id == book_id)
+            .first()
+        )
+
+        if (req.current_page is not None
+            and book is not None
+            and book.page_count is not None
+            and req.current_page > book.page_count
+        ):
+            raise ValueError("Current page cannot exceed page count")
+
         user_book.started_at = req.started_at
         user_book.finished_at = req.finished_at
         user_book.reading_status = req.reading_status
