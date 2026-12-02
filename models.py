@@ -227,6 +227,21 @@ class UserBook(Base):
         back_populates="user_books",
     )
 
+    @property
+    def progress_percentage(
+        self,
+    ) -> float | None:
+
+        if (
+            self.current_page is None
+            or self.book is None
+            or self.book.page_count is None
+            or self.book.page_count == 0
+        ):
+            return None
+
+        return round((self.current_page / self.book.page_count) * 100, 1)
+
 
 # välitaulu kirjailija
 # kirjalla voi olla useita kirjailijoita

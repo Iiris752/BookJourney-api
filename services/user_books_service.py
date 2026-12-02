@@ -159,17 +159,3 @@ class UserBookService(
 
         self.__repository.delete(user_book)
         self.__repository.commit()
-
-    # Metodi, jolla voidaan laskea prosentuaalisesti, missä vaiheessa lukija on kirjassaan
-    def _calculate_progress(
-            self,
-            current_page: int | None,
-            page_count: int | None,
-    ) -> float | None:
-
-        if current_page is None or page_count is None or page_count == 0:
-            return None
-
-        progress = (current_page / page_count) * 100
-
-        return round(progress, 1)
